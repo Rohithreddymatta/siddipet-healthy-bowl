@@ -1,0 +1,1738 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Siddipet Healthy Bowl — Artisanal Oats & Sprouts HealthyBox</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emeraldDeep: '#1B3B2B',
+            emeraldLight: '#28523D',
+            alabaster: '#FAF7F2',
+            oatBeige: '#EFE9DF',
+            terracotta: '#C87D4B',
+            terracottaDark: '#B06737',
+            charcoal: '#1E2421',
+            mutedText: '#5C6661',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          boxShadow: {
+            'editorial': '0 20px 40px -15px rgba(27, 59, 43, 0.08)',
+            'card': '0 10px 30px -10px rgba(27, 59, 43, 0.06)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF7F2;
+      color: #1E2421;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #EFE9DF;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1B3B2B;
+      border-radius: 9999px;
+    }
+    .glass-nav {
+      background: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-terracotta selection:text-white">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-emeraldDeep/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Brand Identity -->
+        <div class="flex items-center gap-3 cursor-pointer" onclick="switchAppView('storefront')">
+          <div class="w-10 h-10 rounded-full bg-emeraldDeep flex items-center justify-center text-alabaster shadow-md">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M4 12h16a8 8 0 0 1-16 0Z" fill="#C87D4B" fill-opacity="0.25"/>
+              <path d="M4 12h16a8 8 0 0 1-16 0Z"/>
+              <path d="M12 12c0-4 2.5-7 6-7-1 3.5-3 5.5-6 7Z"/>
+              <path d="M12 12c0-3-2-5.5-5-5.5.8 3 2.5 4.5 5 5.5Z"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-emeraldDeep block leading-none">Siddipet Healthy Bowl</span>
+            <span class="text-[11px] uppercase tracking-[0.18em] text-terracotta font-semibold">Oats & Sprouts Atelier</span>
+          </div>
+        </div>
+
+        <!-- Center Navigation Links (Visible in Storefront Mode) -->
+        <nav id="storefront-nav-links" class="hidden md:flex items-center gap-8 text-sm font-medium text-charcoal/80">
+          <a href="#menu-section" class="hover:text-emeraldDeep transition">Curated Bowls</a>
+          <a href="#plans-section" class="hover:text-emeraldDeep transition">Subscription Plans</a>
+          <a href="#philosophy-section" class="hover:text-emeraldDeep transition">Why Sprouts & Oats</a>
+        </nav>
+
+        <!-- Right Controls: Mode Switcher + Cart -->
+        <div class="flex items-center gap-2 sm:gap-4">
+          <!-- Storefront / Admin Switch Pill -->
+          <div class="bg-oatBeige p-1 rounded-full border border-emeraldDeep/10 flex items-center text-xs sm:text-sm font-semibold">
+            <button id="btn-view-store" onclick="switchAppView('storefront')" class="px-3 sm:px-4 py-1.5 rounded-full bg-emeraldDeep text-alabaster shadow-sm transition-all flex items-center gap-1.5">
+              <i data-lucide="store" class="w-3.5 h-3.5"></i>
+              <span>Storefront</span>
+            </button>
+            <button id="btn-view-admin" onclick="switchAppView('admin')" class="px-3 sm:px-4 py-1.5 rounded-full text-charcoal/70 hover:text-emeraldDeep transition-all flex items-center gap-1.5">
+              <i id="admin-lock-icon" data-lucide="lock" class="w-3.5 h-3.5 text-terracotta"></i>
+              <span>Admin Panel</span>
+              <span id="admin-badge-count" class="ml-0.5 bg-terracotta text-white text-[10px] px-1.5 py-0.2 rounded-full">4</span>
+            </button>
+          </div>
+
+          <!-- Cart Trigger Button -->
+          <button id="cart-trigger-btn" onclick="toggleCartDrawer(true)" class="relative p-2.5 sm:px-4 sm:py-2.5 rounded-full bg-emeraldDeep text-alabaster hover:bg-emeraldLight transition shadow-md flex items-center gap-2">
+            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+            <span class="hidden sm:inline text-sm font-medium">HealthyBox</span>
+            <span id="cart-count-badge" class="bg-terracotta text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: CUSTOMER STOREFRONT                                           -->
+  <!-- ===================================================================== -->
+  <main id="storefront-view" class="block">
+    
+    <!-- Editorial Hero Section -->
+    <section class="relative overflow-hidden pt-8 pb-16 lg:pt-14 lg:pb-24 border-b border-emeraldDeep/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          <!-- Left Copy -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-oatBeige border border-emeraldDeep/10 text-emeraldDeep text-xs font-semibold tracking-wide uppercase">
+              <span class="w-2 h-2 rounded-full bg-terracotta animate-pulse"></span>
+              Fresh Morning Delivery • Siddipet (502103)
+            </div>
+            
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-emeraldDeep leading-[1.12]">
+              Morning Rituals Crafted in <span class="italic font-normal text-terracotta">Oats & Living Sprouts.</span>
+            </h1>
+            
+            <p class="text-base sm:text-lg text-mutedText max-w-xl leading-relaxed">
+              Fresh Morning Delivery across Siddipet (502103) — elevate your mornings with chef-curated overnight rolled oats, orchard-fresh exotic fruits, and lightly steamed herb-infused organic sprouts. Book a single tasting box or subscribe monthly.
+            </p>
+            
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a href="#menu-section" onclick="setGlobalPlanMode('daily')" class="px-7 py-3.5 rounded-full bg-emeraldDeep text-alabaster font-semibold text-sm hover:bg-emeraldLight transition shadow-lg shadow-emeraldDeep/15 flex items-center gap-2">
+                <span>Order Daily Box</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+              <a href="#menu-section" onclick="setGlobalPlanMode('monthly')" class="px-7 py-3.5 rounded-full bg-oatBeige text-emeraldDeep border border-emeraldDeep/20 font-semibold text-sm hover:bg-emeraldDeep/5 transition flex items-center gap-2">
+                <i data-lucide="calendar-check" class="w-4 h-4 text-terracotta"></i>
+                <span>Monthly Plans (Save 20%)</span>
+              </a>
+            </div>
+
+            <!-- Trust Metrics -->
+            <div class="grid grid-cols-3 gap-4 pt-6 border-t border-emeraldDeep/10 max-w-lg">
+              <div>
+                <p class="font-serif text-2xl font-bold text-emeraldDeep">100%</p>
+                <p class="text-xs text-mutedText">Zero Refined Sugar</p>
+              </div>
+              <div>
+                <p class="font-serif text-2xl font-bold text-emeraldDeep">24g+</p>
+                <p class="text-xs text-mutedText">Plant Protein / Box</p>
+              </div>
+              <div>
+                <p class="font-serif text-2xl font-bold text-emeraldDeep">6:30 AM</p>
+                <p class="text-xs text-mutedText">Doorstep Morning Drop</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Visual Editorial Showcase Card -->
+          <div class="lg:col-span-5">
+            <div class="relative rounded-3xl bg-emeraldDeep p-6 sm:p-8 text-alabaster shadow-editorial overflow-hidden">
+              <!-- Decorative Organic Circles -->
+              <div class="absolute -top-16 -right-16 w-56 h-56 rounded-full bg-terracotta/20 blur-2xl"></div>
+              <div class="absolute -bottom-16 -left-16 w-56 h-56 rounded-full bg-emeraldLight/50 blur-2xl"></div>
+
+              <div class="relative z-10">
+                <div class="flex items-center justify-between text-xs uppercase tracking-widest text-oatBeige/80 mb-6">
+                  <span>Chef's Morning Signature</span>
+                  <span class="px-2.5 py-1 rounded-full bg-terracotta text-white font-bold">Bestseller</span>
+                </div>
+
+                <!-- Bespoke SVG Bowl Illustration -->
+                <div class="my-4 flex justify-center">
+                  <svg class="w-56 h-56 drop-shadow-2xl" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="120" cy="120" r="108" fill="#FAF7F2" fill-opacity="0.06" stroke="#C87D4B" stroke-opacity="0.4" stroke-dasharray="4 4"/>
+                    <circle cx="120" cy="120" r="86" fill="#EFE9DF"/>
+                    <circle cx="120" cy="120" r="76" fill="#FAF7F2"/>
+                    <!-- Oats & Chia base -->
+                    <circle cx="120" cy="120" r="68" fill="#E6DCCB"/>
+                    <!-- Fig slices -->
+                    <circle cx="95" cy="95" r="20" fill="#7D2E46"/>
+                    <circle cx="95" cy="95" r="15" fill="#D97B84"/>
+                    <circle cx="95" cy="95" r="6" fill="#F4C2C2"/>
+                    <!-- Sprouts & Microgreens -->
+                    <path d="M135 85C145 75 162 82 158 96C154 110 138 104 135 85Z" fill="#2E6F40"/>
+                    <path d="M148 105C162 102 172 115 162 126C152 137 142 122 148 105Z" fill="#3E8E52"/>
+                    <path d="M128 102C136 92 148 96 144 108C140 120 126 112 128 102Z" fill="#52A868"/>
+                    <!-- Mango / Papaya cubes -->
+                    <rect x="82" y="128" width="22" height="22" rx="6" transform="rotate(-12 82 128)" fill="#F29F38"/>
+                    <rect x="108" y="138" width="20" height="20" rx="6" transform="rotate(15 108 138)" fill="#E67E22"/>
+                    <!-- Pomegranate jewels -->
+                    <circle cx="136" cy="142" r="5" fill="#A91D3A"/>
+                    <circle cx="146" cy="135" r="4.5" fill="#C73659"/>
+                    <circle cx="126" cy="130" r="4" fill="#A91D3A"/>
+                    <circle cx="116" cy="112" r="4.5" fill="#C73659"/>
+                    <!-- Almond slivers -->
+                    <ellipse cx="115" cy="80" rx="8" ry="4" transform="rotate(25 115 80)" fill="#C87D4B"/>
+                    <ellipse cx="80" cy="115" rx="7" ry="3.5" transform="rotate(-30 80 115)" fill="#C87D4B"/>
+                  </svg>
+                </div>
+
+                <h3 class="font-serif text-2xl font-semibold text-white">Royal Saffron & Fig HealthyBox</h3>
+                <p class="text-sm text-oatBeige/80 mt-1.5 leading-relaxed">
+                  Kashmiri saffron-infused rolled oats paired with fresh figs, sprouted green moong salad, and toasted California almonds.
+                </p>
+
+                <div class="mt-6 pt-5 border-t border-white/15 flex items-center justify-between">
+                  <div>
+                    <span class="text-xs text-oatBeige/70 block">Starting at</span>
+                    <span class="font-serif text-2xl font-bold text-terracotta">₹199</span>
+                    <span class="text-xs text-oatBeige/70">/ box (Monthly)</span>
+                  </div>
+                  <button onclick="quickAddHeroItem()" class="px-5 py-2.5 rounded-full bg-terracotta hover:bg-terracottaDark text-white text-sm font-semibold transition shadow-md">
+                    + Add Box
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Subscription vs Daily Plan Banner -->
+    <section id="plans-section" class="py-12 bg-oatBeige/70 border-b border-emeraldDeep/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-terracotta">Flexible Morning Wellness</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-emeraldDeep mt-1">Choose How You Nourish</h2>
+          </div>
+
+          <!-- Global Plan Mode Toggle -->
+          <div class="bg-alabaster p-1.5 rounded-2xl border border-emeraldDeep/15 shadow-sm flex flex-col sm:flex-row gap-1.5 w-full md:w-auto">
+            <button id="mode-daily-btn" onclick="setGlobalPlanMode('daily')" class="px-5 py-3 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2 bg-emeraldDeep text-alabaster shadow">
+              <i data-lucide="sun" class="w-4 h-4"></i>
+              <div class="text-left">
+                <div>Daily Single Booking</div>
+                <div class="text-[11px] font-normal opacity-80">One-time morning delivery</div>
+              </div>
+            </button>
+            <button id="mode-monthly-btn" onclick="setGlobalPlanMode('monthly')" class="px-5 py-3 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2 text-charcoal hover:bg-oatBeige/60">
+              <i data-lucide="sparkles" class="w-4 h-4 text-terracotta"></i>
+              <div class="text-left">
+                <div class="flex items-center gap-1.5">
+                  <span>Monthly Subscription</span>
+                  <span class="bg-terracotta text-white text-[10px] px-2 py-0.5 rounded-full">SAVE 20%</span>
+                </div>
+                <div class="text-[11px] font-normal text-mutedText">26 Mornings (Mon–Sat)</div>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Curated Menu Catalog -->
+    <section id="menu-section" class="py-16 lg:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Category Filters & Mode Indicator -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-emeraldDeep">Artisanal Breakfast Boxes</h2>
+            <p id="active-pricing-caption" class="text-sm text-mutedText mt-1">
+              Currently showing <strong class="text-emeraldDeep">Daily Single Box</strong> pricing. Switch to Monthly Subscription anytime to save 20%.
+            </p>
+          </div>
+
+          <!-- Category Pills -->
+          <div class="flex flex-wrap gap-2">
+            <button onclick="filterMenuCategory('all')" class="cat-filter-btn active px-4 py-2 rounded-full text-xs font-semibold bg-emeraldDeep text-alabaster transition" data-cat="all">All Boxes</button>
+            <button onclick="filterMenuCategory('oats-fruit')" class="cat-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-oatBeige text-charcoal hover:bg-emeraldDeep/10 transition" data-cat="oats-fruit">Oats & Exotic Fruits</button>
+            <button onclick="filterMenuCategory('sprouts')" class="cat-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-oatBeige text-charcoal hover:bg-emeraldDeep/10 transition" data-cat="sprouts">Organic Sprout Bowls</button>
+            <button onclick="filterMenuCategory('combo')" class="cat-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-oatBeige text-charcoal hover:bg-emeraldDeep/10 transition" data-cat="combo">Oats + Sprouts Combo</button>
+          </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Dynamically populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Sprouts & Oats Philosophy Section -->
+    <section id="philosophy-section" class="py-16 bg-emeraldDeep text-alabaster">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs uppercase tracking-[0.2em] text-terracotta font-semibold">The Siddipet Healthy Bowl Standard</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2">Bio-Available Nutrition, Zero Compromise</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="p-7 rounded-3xl bg-white/5 border border-white/10">
+            <div class="w-12 h-12 rounded-2xl bg-terracotta/20 text-terracotta flex items-center justify-center mb-5">
+              <i data-lucide="sprout" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-serif text-xl font-semibold mb-2">72-Hour Living Sprouts</h3>
+            <p class="text-sm text-oatBeige/80 leading-relaxed">
+              Our green moong, Bengal gram, and alfalfa sprouts are germinated in temperature-controlled purified water and lightly steamed with cold-pressed olive oil and pink salt.
+            </p>
+          </div>
+
+          <div class="p-7 rounded-3xl bg-white/5 border border-white/10">
+            <div class="w-12 h-12 rounded-2xl bg-terracotta/20 text-terracotta flex items-center justify-center mb-5">
+              <i data-lucide="wheat" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-serif text-xl font-semibold mb-2">12-Hour Soaked Rolled Oats</h3>
+            <p class="text-sm text-oatBeige/80 leading-relaxed">
+              Gluten-free whole grain oats steeped overnight in house-made almond milk, chia seeds, and raw forest honey for effortless digestion and sustained energy.
+            </p>
+          </div>
+
+          <div class="p-7 rounded-3xl bg-white/5 border border-white/10">
+            <div class="w-12 h-12 rounded-2xl bg-terracotta/20 text-terracotta flex items-center justify-center mb-5">
+              <i data-lucide="truck" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-serif text-xl font-semibold mb-2">Chilled Morning Dispatch</h3>
+            <p class="text-sm text-oatBeige/80 leading-relaxed">
+              Packed in eco-friendly kraft & glass-lined insulated HealthyBoxes at 5:00 AM and delivered straight to your doorstep or office desk before your day begins.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-oatBeige border-t border-emeraldDeep/10 py-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-2">
+          <span class="font-serif text-xl font-bold text-emeraldDeep">Siddipet Healthy Bowl</span>
+          <span class="text-xs text-mutedText">• Fresh Oats & Sprouts Subscriptions</span>
+        </div>
+        <p class="text-xs text-mutedText text-center sm:text-right">Siddipet Healthy Bowl Kitchen, Siddipet, Telangana – 502103 • FSSAI Certified Kitchen • Daily Morning Doorstep Delivery</p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: INTEGRATED ADMIN PANEL (TEAM PIN PROTECTED)                   -->
+  <!-- ===================================================================== -->
+  <section id="admin-view" class="hidden min-h-screen bg-alabaster pb-20">
+    <!-- Admin Header Banner -->
+    <div class="bg-emeraldDeep text-alabaster py-8 border-b border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 text-terracotta text-xs font-bold uppercase tracking-widest mb-1">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+            <span>Siddipet Healthy Bowl • Team Console</span>
+          </div>
+          <h1 class="font-serif text-3xl font-bold">Orders, Subscriptions & Dispatch</h1>
+          <p class="text-sm text-oatBeige/80 mt-1">Manage customer bookings, verify GPS delivery locations, and update kitchen status in real time.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button onclick="openAddMenuModal()" class="px-4 py-2.5 rounded-full bg-terracotta hover:bg-terracottaDark text-white text-sm font-semibold transition flex items-center gap-2 shadow">
+            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+            <span>Add New Box to Menu</span>
+          </button>
+          <button onclick="openChangePinModal()" class="px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-alabaster text-sm font-medium transition flex items-center gap-2">
+            <i data-lucide="key-round" class="w-4 h-4 text-terracotta"></i>
+            <span>Change Team PIN</span>
+          </button>
+          <button onclick="lockAdminPanel()" class="px-4 py-2.5 rounded-full bg-red-500/20 hover:bg-red-500/30 border border-red-400/30 text-alabaster text-sm font-medium transition flex items-center gap-2">
+            <i data-lucide="lock" class="w-4 h-4"></i>
+            <span>Lock Panel</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6">
+      <!-- KPI Summary Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="bg-white rounded-2xl p-5 border border-emeraldDeep/10 shadow-card">
+          <div class="flex items-center justify-between text-mutedText text-xs font-semibold uppercase tracking-wider">
+            <span>Total Bookings</span>
+            <span class="p-2 rounded-xl bg-oatBeige text-emeraldDeep"><i data-lucide="shopping-bag" class="w-4 h-4"></i></span>
+          </div>
+          <p id="kpi-total-orders" class="font-serif text-3xl font-bold text-emeraldDeep mt-2">0</p>
+          <p class="text-xs text-emerald-700 mt-1 flex items-center gap-1"><i data-lucide="trending-up" class="w-3 h-3"></i> Live synced with storefront</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-emeraldDeep/10 shadow-card">
+          <div class="flex items-center justify-between text-mutedText text-xs font-semibold uppercase tracking-wider">
+            <span>Active Monthly Plans</span>
+            <span class="p-2 rounded-xl bg-terracotta/15 text-terracotta"><i data-lucide="calendar-check" class="w-4 h-4"></i></span>
+          </div>
+          <p id="kpi-monthly-orders" class="font-serif text-3xl font-bold text-emeraldDeep mt-2">0</p>
+          <p class="text-xs text-mutedText mt-1">26-day recurring morning boxes</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-emeraldDeep/10 shadow-card">
+          <div class="flex items-center justify-between text-mutedText text-xs font-semibold uppercase tracking-wider">
+            <span>Daily One-Time Boxes</span>
+            <span class="p-2 rounded-xl bg-oatBeige text-emeraldDeep"><i data-lucide="sun" class="w-4 h-4"></i></span>
+          </div>
+          <p id="kpi-daily-orders" class="font-serif text-3xl font-bold text-emeraldDeep mt-2">0</p>
+          <p class="text-xs text-mutedText mt-1">Single morning trial bookings</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-emeraldDeep/10 shadow-card">
+          <div class="flex items-center justify-between text-mutedText text-xs font-semibold uppercase tracking-wider">
+            <span>Gross Revenue</span>
+            <span class="p-2 rounded-xl bg-emeraldDeep text-alabaster"><i data-lucide="indian-rupee" class="w-4 h-4"></i></span>
+          </div>
+          <p id="kpi-total-revenue" class="font-serif text-3xl font-bold text-emeraldDeep mt-2">₹0</p>
+          <p class="text-xs text-mutedText mt-1">Confirmed & active bookings</p>
+        </div>
+      </div>
+
+      <!-- Admin Sub-Navigation Tabs (Orders vs Menu Availability) -->
+      <div class="mt-8 flex items-center gap-4 border-b border-emeraldDeep/10 pb-3">
+        <button id="admin-tab-orders" onclick="switchAdminSubTab('orders')" class="px-4 py-2 rounded-full text-sm font-semibold bg-emeraldDeep text-alabaster transition">
+          Customer Orders & Locations
+        </button>
+        <button id="admin-tab-menu" onclick="switchAdminSubTab('menu')" class="px-4 py-2 rounded-full text-sm font-semibold bg-oatBeige text-charcoal hover:bg-emeraldDeep/10 transition">
+          Menu & Stock Control (<span id="menu-count-label">6</span>)
+        </button>
+      </div>
+
+      <!-- SUB-TAB 1: ORDERS & CONTACTS MANAGEMENT -->
+      <div id="admin-orders-panel" class="mt-6">
+        <!-- Filters & Search Toolbar -->
+        <div class="bg-white p-4 rounded-2xl border border-emeraldDeep/10 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="setAdminOrderFilter('all')" class="admin-filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-emeraldDeep text-alabaster" data-filter="all">All Orders</button>
+            <button onclick="setAdminOrderFilter('monthly')" class="admin-filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-oatBeige text-charcoal hover:bg-emeraldDeep/10" data-filter="monthly">Monthly Subscriptions</button>
+            <button onclick="setAdminOrderFilter('daily')" class="admin-filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-oatBeige text-charcoal hover:bg-emeraldDeep/10" data-filter="daily">Daily Bookings</button>
+            <button onclick="setAdminOrderFilter('Confirmed')" class="admin-filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-oatBeige text-charcoal hover:bg-emeraldDeep/10" data-filter="Confirmed">New / Confirmed</button>
+            <button onclick="setAdminOrderFilter('Out for Delivery')" class="admin-filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-oatBeige text-charcoal hover:bg-emeraldDeep/10" data-filter="Out for Delivery">Out for Delivery</button>
+          </div>
+
+          <div class="relative w-full lg:w-72">
+            <i data-lucide="search" class="w-4 h-4 text-mutedText absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input id="admin-search-input" type="text" oninput="renderAdminOrders()" placeholder="Search name, phone, area..." class="w-full pl-10 pr-4 py-2 rounded-full bg-alabaster border border-emeraldDeep/15 text-sm focus:outline-none focus:border-emeraldDeep" />
+          </div>
+        </div>
+
+        <!-- Orders Table Container -->
+        <div class="bg-white rounded-3xl border border-emeraldDeep/10 shadow-card overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-oatBeige/80 border-b border-emeraldDeep/10 text-[11px] uppercase tracking-wider text-emeraldDeep font-bold">
+                  <th class="py-4 px-5">Order ID & Date</th>
+                  <th class="py-4 px-5">Customer & Contact</th>
+                  <th class="py-4 px-5">Delivery Location & Map</th>
+                  <th class="py-4 px-5">HealthyBox Items & Plan</th>
+                  <th class="py-4 px-5">Amount</th>
+                  <th class="py-4 px-5">Dispatch Status</th>
+                </tr>
+              </thead>
+              <tbody id="admin-orders-tbody" class="divide-y divide-emeraldDeep/10 text-sm">
+                <!-- Populated dynamically via JS -->
+              </tbody>
+            </table>
+          </div>
+          <div id="admin-empty-state" class="hidden py-12 text-center text-mutedText">
+            <p class="font-serif text-lg text-emeraldDeep">No matching orders found</p>
+            <p class="text-xs mt-1">Try clearing your search or switching filter pills.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-TAB 2: MENU & STOCK CONTROL -->
+      <div id="admin-menu-panel" class="hidden mt-6">
+        <div id="admin-menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SLIDE-OVER CART & CHECKOUT DRAWER                                     -->
+  <!-- ===================================================================== -->
+  <div id="cart-drawer-backdrop" onclick="toggleCartDrawer(false)" class="fixed inset-0 bg-charcoal/50 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+  
+  <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-lg bg-alabaster z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <!-- Drawer Header -->
+    <div class="px-6 py-5 bg-emeraldDeep text-alabaster flex items-center justify-between">
+      <div>
+        <h2 class="font-serif text-xl font-bold">Your Morning HealthyBox</h2>
+        <p class="text-xs text-oatBeige/80">Freshly prepared before sunrise</p>
+      </div>
+      <button onclick="toggleCartDrawer(false)" class="p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- Drawer Scrollable Body -->
+    <div class="flex-1 overflow-y-auto p-6 space-y-6">
+      
+      <!-- Cart Items List -->
+      <div id="cart-items-container" class="space-y-3">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Customer Delivery & Location Form (Shown when cart has items) -->
+      <form id="checkout-form" onsubmit="handleOrderSubmit(event)" class="hidden space-y-5 pt-4 border-t border-emeraldDeep/15">
+        <div>
+          <h3 class="font-serif text-lg font-bold text-emeraldDeep flex items-center gap-2">
+            <i data-lucide="map-pin" class="w-4 h-4 text-terracotta"></i>
+            <span>Delivery Schedule & Contact</span>
+          </h3>
+          <p class="text-xs text-mutedText">Required for doorstep morning drop & rider coordination.</p>
+        </div>
+
+        <!-- Start Date & Morning Time Slot -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-charcoal mb-1">Start / Delivery Date *</label>
+            <input type="date" id="order-date" required class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-emeraldDeep/15 text-sm focus:outline-none focus:border-emeraldDeep" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-charcoal mb-1">Morning Slot *</label>
+            <select id="order-slot" required class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-emeraldDeep/15 text-sm focus:outline-none focus:border-emeraldDeep">
+              <option value="6:30 AM – 7:30 AM">6:30 AM – 7:30 AM (Early)</option>
+              <option value="7:30 AM – 8:30 AM" selected>7:30 AM – 8:30 AM (Popular)</option>
+              <option value="8:30 AM – 9:30 AM">8:30 AM – 9:30 AM (Office)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Customer Name & Phone -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-charcoal mb-1">Full Name *</label>
+            <input type="text" id="cust-name" required placeholder="e.g., Ananya Sharma" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-emeraldDeep/15 text-sm focus:outline-none focus:border-emeraldDeep" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-charcoal mb-1">Phone / WhatsApp *</label>
+            <input type="tel" id="cust-phone" required pattern="[0-9+\s-]{10,15}" placeholder="e.g., 9876543210" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-emeraldDeep/15 text-sm focus:outline-none focus:border-emeraldDeep" />
+          </div>
+        </div>
+
+        <!-- Complete Delivery Address -->
+        <div>
+          <label class="block text-xs font-semibold text-charcoal mb-1">Complete Address, House/Flat No. & Landmark *</label>
+          <textarea id="cust-address" rows="2" required placeholder="H.No. 12-4-88, Prashanth Nagar, Near Clock Tower, Siddipet 502103..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-emeraldDeep/15 text-sm focus:outline-none focus:border-emeraldDeep"></textarea>
+          <!-- Quick-Select Siddipet Localities -->
+          <div class="mt-2 flex flex-wrap items-center gap-1.5">
+            <span class="text-[11px] text-mutedText mr-0.5">Quick area:</span>
+            <button type="button" onclick="selectSiddipetLocality('Prashanth Nagar, Siddipet 502103')" class="text-[11px] px-2.5 py-0.5 rounded-full bg-oatBeige hover:bg-emeraldDeep hover:text-alabaster text-emeraldDeep font-medium transition">Prashanth Nagar</button>
+            <button type="button" onclick="selectSiddipetLocality('Housing Board Colony, Siddipet 502103')" class="text-[11px] px-2.5 py-0.5 rounded-full bg-oatBeige hover:bg-emeraldDeep hover:text-alabaster text-emeraldDeep font-medium transition">Housing Board Colony</button>
+            <button type="button" onclick="selectSiddipetLocality('Chinnakodur Road, Siddipet 502103')" class="text-[11px] px-2.5 py-0.5 rounded-full bg-oatBeige hover:bg-emeraldDeep hover:text-alabaster text-emeraldDeep font-medium transition">Chinnakodur Road</button>
+            <button type="button" onclick="selectSiddipetLocality('Medak Road, Siddipet 502103')" class="text-[11px] px-2.5 py-0.5 rounded-full bg-oatBeige hover:bg-emeraldDeep hover:text-alabaster text-emeraldDeep font-medium transition">Medak Road</button>
+            <button type="button" onclick="selectSiddipetLocality('Subash Nagar, Siddipet 502103')" class="text-[11px] px-2.5 py-0.5 rounded-full bg-oatBeige hover:bg-emeraldDeep hover:text-alabaster text-emeraldDeep font-medium transition">Subash Nagar</button>
+          </div>
+        </div>
+
+        <!-- City & Pincode (Defaulted to Siddipet - 502103) -->
+        <div>
+          <label class="block text-xs font-semibold text-charcoal mb-1">Service City & Pincode *</label>
+          <input type="text" id="cust-city-pincode" required value="Siddipet - 502103" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-emeraldDeep/15 text-sm font-semibold text-emeraldDeep focus:outline-none focus:border-emeraldDeep" />
+        </div>
+
+        <!-- GPS Location / Google Maps Pin -->
+        <div class="p-3.5 rounded-2xl bg-oatBeige/80 border border-emeraldDeep/10 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-emeraldDeep flex items-center gap-1.5">
+              <i data-lucide="navigation" class="w-3.5 h-3.5 text-terracotta"></i>
+              <span>Exact Delivery Location Pin (Siddipet)</span>
+            </span>
+            <button type="button" id="gps-detect-btn" onclick="detectUserLocation()" class="text-xs font-semibold px-3 py-1 rounded-full bg-emeraldDeep text-alabaster hover:bg-emeraldLight transition flex items-center gap-1">
+              <i data-lucide="crosshair" class="w-3 h-3"></i>
+              <span>Use Current GPS</span>
+            </button>
+          </div>
+          <input type="text" id="cust-location-pin" value="18.1019, 78.8520 (Siddipet 502103)" placeholder="Siddipet Area / Google Maps link or GPS coordinates" class="w-full px-3 py-2 rounded-xl bg-white border border-emeraldDeep/15 text-xs focus:outline-none focus:border-emeraldDeep" />
+          <p id="gps-status-text" class="text-[11px] text-mutedText">Centered on Siddipet (18.1019, 78.8520). Tap 'Use Current GPS' for live doorstep coordinates.</p>
+        </div>
+
+        <!-- Payment Mode -->
+        <div>
+          <label class="block text-xs font-semibold text-charcoal mb-1.5">Payment Preference</label>
+          <div class="grid grid-cols-2 gap-2.5">
+            <label class="cursor-pointer">
+              <input type="radio" name="payment-method" value="UPI / QR on Delivery" checked class="peer sr-only" />
+              <div class="p-3 rounded-xl bg-white border border-emeraldDeep/15 peer-checked:border-emeraldDeep peer-checked:bg-emeraldDeep/5 text-xs font-semibold text-center">
+                UPI / Scan on Delivery
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="payment-method" value="Cash on Delivery" class="peer sr-only" />
+              <div class="p-3 rounded-xl bg-white border border-emeraldDeep/15 peer-checked:border-emeraldDeep peer-checked:bg-emeraldDeep/5 text-xs font-semibold text-center">
+                Cash on Delivery
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Order Summary & Submit -->
+        <div class="p-4 rounded-2xl bg-emeraldDeep text-alabaster space-y-2">
+          <div class="flex justify-between text-xs text-oatBeige/80">
+            <span>Morning Doorstep Delivery</span>
+            <span class="text-terracotta font-semibold">FREE</span>
+          </div>
+          <div class="flex justify-between items-baseline pt-2 border-t border-white/15">
+            <span class="text-sm font-medium">Total Payable</span>
+            <span id="cart-total-amount" class="font-serif text-2xl font-bold text-white">₹0</span>
+          </div>
+          <button type="submit" class="w-full mt-3 py-3.5 rounded-full bg-terracotta hover:bg-terracottaDark text-white font-bold text-sm transition shadow-lg flex items-center justify-center gap-2">
+            <span>Confirm Booking</span>
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </form>
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- ORDER CONFIRMATION RECEIPT MODAL                                      -->
+  <!-- ===================================================================== -->
+  <div id="receipt-modal" class="fixed inset-0 bg-charcoal/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-alabaster rounded-3xl max-w-md w-full p-6 sm:p-8 border border-emeraldDeep/15 shadow-2xl text-center space-y-4">
+      <div class="w-16 h-16 rounded-full bg-emeraldDeep text-terracotta mx-auto flex items-center justify-center shadow-md">
+        <i data-lucide="check" class="w-8 h-8"></i>
+      </div>
+      <span class="text-xs font-bold uppercase tracking-widest text-terracotta">Booking Confirmed</span>
+      <h3 class="font-serif text-2xl font-bold text-emeraldDeep">Your HealthyBox is Scheduled!</h3>
+      <p class="text-sm text-mutedText">
+        Order <strong id="receipt-order-id" class="text-charcoal">#AB-1005</strong> has been logged with our morning kitchen and synced to the Admin Dashboard.
+      </p>
+      <div id="receipt-details-box" class="bg-oatBeige/70 rounded-2xl p-4 text-left text-xs space-y-1.5 text-charcoal">
+        <!-- Populated dynamically -->
+      </div>
+      <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+        <button onclick="closeReceiptAndViewAdmin()" class="flex-1 py-3 rounded-full bg-emeraldDeep text-alabaster text-xs font-semibold hover:bg-emeraldLight transition">
+          Team Admin Login
+        </button>
+        <button onclick="closeReceiptModal()" class="flex-1 py-3 rounded-full bg-oatBeige text-emeraldDeep text-xs font-semibold hover:bg-emeraldDeep/10 transition">
+          Continue Browsing
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TEAM ADMIN LOCK GATE MODAL                                            -->
+  <!-- ===================================================================== -->
+  <div id="admin-lock-modal" class="fixed inset-0 bg-charcoal/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-alabaster rounded-3xl max-w-sm w-full p-6 sm:p-8 border border-emeraldDeep/15 shadow-2xl text-center space-y-5">
+      <div class="w-16 h-16 rounded-full bg-emeraldDeep text-terracotta mx-auto flex items-center justify-center shadow-lg">
+        <i data-lucide="lock" class="w-7 h-7"></i>
+      </div>
+      <div>
+        <span class="text-[11px] font-bold uppercase tracking-widest text-terracotta">Authorized Staff Only</span>
+        <h3 class="font-serif text-2xl font-bold text-emeraldDeep mt-1">Siddipet Healthy Bowl</h3>
+        <p class="text-xs text-mutedText mt-1">Enter your 4-digit Team Access PIN to view orders & customer contacts.</p>
+      </div>
+      <form onsubmit="verifyAdminPin(event)" class="space-y-4">
+        <div>
+          <input
+            type="password"
+            id="admin-pin-input"
+            inputmode="numeric"
+            maxlength="6"
+            required
+            placeholder="••••"
+            class="w-full text-center tracking-[0.5em] font-serif text-2xl font-bold py-3 px-4 rounded-2xl bg-white border border-emeraldDeep/20 text-emeraldDeep focus:outline-none focus:border-emeraldDeep"
+          />
+          <p id="admin-pin-error" class="hidden text-xs font-semibold text-red-600 mt-2">Incorrect PIN. Please try again.</p>
+        </div>
+        <div class="bg-oatBeige/80 rounded-xl px-3 py-2 text-[11px] text-mutedText">
+          Default Team PIN: <strong class="text-emeraldDeep">5021</strong> <span class="opacity-75">(You can change it inside)</span>
+        </div>
+        <div class="flex gap-2.5 pt-1">
+          <button type="button" onclick="closeAdminLockModal()" class="flex-1 py-3 rounded-full bg-oatBeige text-charcoal text-xs font-semibold hover:bg-emeraldDeep/10 transition">
+            Cancel
+          </button>
+          <button type="submit" class="flex-1 py-3 rounded-full bg-emeraldDeep text-alabaster text-xs font-semibold hover:bg-emeraldLight transition shadow">
+            Unlock Console
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CHANGE TEAM PIN MODAL                                                 -->
+  <!-- ===================================================================== -->
+  <div id="change-pin-modal" class="fixed inset-0 bg-charcoal/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-alabaster rounded-3xl max-w-sm w-full p-6 border border-emeraldDeep/15 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif text-xl font-bold text-emeraldDeep">Update Team Access PIN</h3>
+        <button onclick="closeChangePinModal()" class="p-1.5 rounded-full hover:bg-oatBeige text-charcoal">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p class="text-xs text-mutedText">Set a custom 4 to 6 digit PIN for you and your Siddipet Healthy Bowl team.</p>
+      <form onsubmit="handleUpdateTeamPin(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-semibold mb-1">New Team PIN (4–6 digits) *</label>
+          <input type="password" id="new-team-pin" inputmode="numeric" pattern="[0-9]{4,6}" maxlength="6" required placeholder="Enter new PIN" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-emeraldDeep/15 text-sm tracking-widest font-bold" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Confirm New PIN *</label>
+          <input type="password" id="confirm-team-pin" inputmode="numeric" pattern="[0-9]{4,6}" maxlength="6" required placeholder="Re-enter new PIN" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-emeraldDeep/15 text-sm tracking-widest font-bold" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-full bg-emeraldDeep text-alabaster text-xs font-semibold hover:bg-emeraldLight transition">
+          Save New Team PIN
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- ADMIN ADD NEW MENU ITEM MODAL                                         -->
+  <!-- ===================================================================== -->
+  <div id="add-menu-modal" class="fixed inset-0 bg-charcoal/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-alabaster rounded-3xl max-w-md w-full p-6 sm:p-7 border border-emeraldDeep/15 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-serif text-xl font-bold text-emeraldDeep">Add New HealthyBox</h3>
+        <button onclick="closeAddMenuModal()" class="p-1.5 rounded-full hover:bg-oatBeige text-charcoal">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form onsubmit="handleAddNewMenuItem(event)" class="space-y-3.5 text-sm">
+        <div>
+          <label class="block text-xs font-semibold mb-1">Box Title *</label>
+          <input type="text" id="new-item-name" required placeholder="e.g., Pistachio Rose & Quinoa Sprout Bowl" class="w-full px-3.5 py-2 rounded-xl bg-white border border-emeraldDeep/15" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold mb-1">Category *</label>
+            <select id="new-item-category" class="w-full px-3 py-2 rounded-xl bg-white border border-emeraldDeep/15">
+              <option value="oats-fruit">Oats & Exotic Fruits</option>
+              <option value="sprouts">Organic Sprout Bowls</option>
+              <option value="combo">Oats + Sprouts Combo</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Daily Box Price (₹) *</label>
+            <input type="number" id="new-item-price" required min="99" max="1999" value="249" class="w-full px-3.5 py-2 rounded-xl bg-white border border-emeraldDeep/15" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold mb-1">Calories (kcal)</label>
+            <input type="text" id="new-item-cal" value="360 kcal" class="w-full px-3.5 py-2 rounded-xl bg-white border border-emeraldDeep/15" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Protein (g)</label>
+            <input type="text" id="new-item-protein" value="22g Protein" class="w-full px-3.5 py-2 rounded-xl bg-white border border-emeraldDeep/15" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Ingredients & Description *</label>
+          <textarea id="new-item-desc" rows="2" required placeholder="Describe the oats, fruits, sprouts, and toppings..." class="w-full px-3.5 py-2 rounded-xl bg-white border border-emeraldDeep/15"></textarea>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-full bg-emeraldDeep text-alabaster font-semibold hover:bg-emeraldLight transition">
+          Publish to Storefront
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION STATE & INTERACTIVE LOGIC                                 -->
+  <!-- ===================================================================== -->
+  <script>
+    // 1. Default Curated Menu Catalog
+    const DEFAULT_MENU = [
+      {
+        id: 'bowl-1',
+        name: 'Royal Saffron & Fig Overnight Oats',
+        category: 'oats-fruit',
+        tag: 'Chef’s Signature',
+        dailyPrice: 249,
+        calories: '380 kcal',
+        protein: '18g Protein',
+        inStock: true,
+        accentColor: '#C87D4B',
+        description: 'Rolled oats steeped in Kashmiri saffron almond milk, topped with fresh Anjeer (figs), soaked chia, and roasted pistachios.'
+      },
+      {
+        id: 'bowl-2',
+        name: 'Pomegranate & Roasted Almond Sprout Bowl',
+        category: 'sprouts',
+        tag: 'High Protein',
+        dailyPrice: 219,
+        calories: '310 kcal',
+        protein: '26g Protein',
+        inStock: true,
+        accentColor: '#28523D',
+        description: '72-hour sprouted green moong & kala chana tossed with ruby pomegranate arils, English cucumber, toasted almonds, and lemon-mint dressing.'
+      },
+      {
+        id: 'bowl-3',
+        name: 'Alphonso Mango & Chia Oat Parfait',
+        category: 'oats-fruit',
+        tag: 'Orchard Fresh',
+        dailyPrice: 239,
+        calories: '365 kcal',
+        protein: '16g Protein',
+        inStock: true,
+        accentColor: '#D9822B',
+        description: 'Creamy coconut-oat parfait layered with Ratnagiri mango cubes, dragonfruit, pumpkin seeds, and raw forest honey.'
+      },
+      {
+        id: 'bowl-4',
+        name: 'Avocado & Herb-Steamed Sprouts Box',
+        category: 'sprouts',
+        tag: 'Gut Wellness',
+        dailyPrice: 259,
+        calories: '340 kcal',
+        protein: '24g Protein',
+        inStock: true,
+        accentColor: '#3B7A57',
+        description: 'Lightly steamed organic sprouts paired with Hass avocado slices, cherry tomatoes, feta crumbles, and cold-pressed olive oil.'
+      },
+      {
+        id: 'bowl-5',
+        name: 'Dark Cacao & Hazelnut Protein Oats',
+        category: 'oats-fruit',
+        tag: 'Post-Workout',
+        dailyPrice: 269,
+        calories: '410 kcal',
+        protein: '28g Protein',
+        inStock: true,
+        accentColor: '#5C3A21',
+        description: '70% single-origin dark cacao oats blended with plant protein, caramelized bananas, roasted hazelnuts, and cacao nibs.'
+      },
+      {
+        id: 'bowl-6',
+        name: 'Complete Morning Duo: Oats + Sprouts HealthyBox',
+        category: 'combo',
+        tag: 'Most Subscribed',
+        dailyPrice: 329,
+        calories: '490 kcal',
+        protein: '32g Protein',
+        inStock: true,
+        accentColor: '#1B3B2B',
+        description: 'Two-compartment gourmet box: Berry & Kiwi Overnight Oats alongside Spiced Sprout & Paneer Microgreen Salad.'
+      }
+    ];
+
+    // 2. Sample Initial Orders for Siddipet, Telangana (502103)
+    const DEFAULT_ORDERS = [
+      {
+        id: 'AB-1042',
+        createdAt: '03 Dec, 06:45 AM',
+        startDate: '2026-12-04',
+        slot: '7:30 AM – 8:30 AM',
+        customerName: 'Karthik Reddy',
+        phone: '+91 98490 55190',
+        address: 'H.No. 4-2-118, Housing Board Colony, Near Komati Cheruvu, Siddipet - 502103',
+        locationPin: '18.1048, 78.8475',
+        mapUrl: 'https://www.google.com/maps?q=18.1048,78.8475',
+        planType: 'monthly',
+        items: [
+          { name: 'Complete Morning Duo: Oats + Sprouts HealthyBox', plan: 'monthly', qty: 1, unitPrice: 6843 }
+        ],
+        totalAmount: 6843,
+        paymentMethod: 'UPI / QR on Delivery',
+        status: 'Confirmed'
+      },
+      {
+        id: 'AB-1041',
+        createdAt: '03 Dec, 06:15 AM',
+        startDate: '2026-12-03',
+        slot: '6:30 AM – 7:30 AM',
+        customerName: 'Sravani Goud',
+        phone: '+91 99123 78432',
+        address: 'Plot 24, Prashanth Nagar, Beside Ambedkar Stadium, Siddipet - 502103',
+        locationPin: '18.1019, 78.8520',
+        mapUrl: 'https://www.google.com/maps?q=18.1019,78.8520',
+        planType: 'monthly',
+        items: [
+          { name: 'Royal Saffron & Fig Overnight Oats', plan: 'monthly', qty: 1, unitPrice: 5179 },
+          { name: 'Pomegranate & Roasted Almond Sprout Bowl', plan: 'monthly', qty: 1, unitPrice: 4555 }
+        ],
+        totalAmount: 9734,
+        paymentMethod: 'UPI / QR on Delivery',
+        status: 'Out for Delivery'
+      },
+      {
+        id: 'AB-1040',
+        createdAt: '02 Dec, 09:20 PM',
+        startDate: '2026-12-03',
+        slot: '8:30 AM – 9:30 AM',
+        customerName: 'vamshi Krishna',
+        phone: '+91 98661 34908',
+        address: 'Flat 301, Sri Sai Residency, Subash Nagar, Medak Road, Siddipet - 502103',
+        locationPin: '18.0985, 78.8452',
+        mapUrl: 'https://www.google.com/maps?q=18.0985,78.8452',
+        planType: 'daily',
+        items: [
+          { name: 'Avocado & Herb-Steamed Sprouts Box', plan: 'daily', qty: 2, unitPrice: 259 }
+        ],
+        totalAmount: 518,
+        paymentMethod: 'Cash on Delivery',
+        status: 'Delivered'
+      },
+      {
+        id: 'AB-1039',
+        createdAt: '02 Dec, 07:10 PM',
+        startDate: '2026-12-03',
+        slot: '7:30 AM – 8:30 AM',
+        customerName: 'Harika Rao',
+        phone: '+91 97045 11209',
+        address: 'H.No. 8-3-45, Chinnakodur Road, Near Gandhi Chowk, Siddipet - 502103',
+        locationPin: '18.1072, 78.8556',
+        mapUrl: 'https://www.google.com/maps?q=18.1072,78.8556',
+        planType: 'daily',
+        items: [
+          { name: 'Alphonso Mango & Chia Oat Parfait', plan: 'daily', qty: 1, unitPrice: 239 },
+          { name: 'Dark Cacao & Hazelnut Protein Oats', plan: 'daily', qty: 1, unitPrice: 269 }
+        ],
+        totalAmount: 508,
+        paymentMethod: 'UPI / QR on Delivery',
+        status: 'Preparing'
+      }
+    ];
+
+    // App State (versioned key so updated Siddipet sample orders load cleanly)
+    let menuItems = JSON.parse(localStorage.getItem('aurabowl_menu_v2')) || DEFAULT_MENU;
+    let orders = JSON.parse(localStorage.getItem('aurabowl_orders_siddipet_v1')) || DEFAULT_ORDERS;
+    let cart = [];
+    let globalPlanMode = 'daily'; // 'daily' or 'monthly'
+    let activeCategory = 'all';
+    let adminOrderFilter = 'all';
+
+    // Team Admin Lock State (Default PIN: 5021 - Siddipet Pincode prefix)
+    let adminPin = localStorage.getItem('shb_admin_pin_v1') || '5021';
+    let isAdminUnlocked = sessionStorage.getItem('shb_admin_unlocked') === 'true';
+
+    // Monthly Pricing Formula: 26 days with 20% discount
+    function getMonthlyPrice(dailyPrice) {
+      return Math.round(dailyPrice * 26 * 0.8);
+    }
+
+    function formatINR(amount) {
+      return '₹' + Number(amount).toLocaleString('en-IN');
+    }
+
+    // Initialize App on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      // Set tomorrow's date as default start date in checkout
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      const dateInput = document.getElementById('order-date');
+      if (dateInput) {
+        dateInput.value = tomorrow.toISOString().split('T')[0];
+        dateInput.min = new Date().toISOString().split('T')[0];
+      }
+
+      renderMenuGrid();
+      updateCartUI();
+      updateAdminLockBadge();
+      renderAdminDashboard();
+      lucide.createIcons();
+    });
+
+    // =========================================================================
+    // NAVIGATION, ADMIN PIN LOCK & VIEW SWITCHING
+    // =========================================================================
+    function updateAdminLockBadge() {
+      const lockIcon = document.getElementById('admin-lock-icon');
+      if (!lockIcon) return;
+      lockIcon.setAttribute('data-lucide', isAdminUnlocked ? 'unlock' : 'lock');
+      lucide.createIcons();
+    }
+
+    function switchAppView(view) {
+      if (view === 'admin' && !isAdminUnlocked) {
+        openAdminLockModal();
+        return;
+      }
+
+      const storeView = document.getElementById('storefront-view');
+      const adminView = document.getElementById('admin-view');
+      const navLinks = document.getElementById('storefront-nav-links');
+      const btnStore = document.getElementById('btn-view-store');
+      const btnAdmin = document.getElementById('btn-view-admin');
+
+      if (view === 'admin') {
+        storeView.classList.add('hidden');
+        adminView.classList.remove('hidden');
+        navLinks.classList.add('md:hidden');
+        
+        btnAdmin.classList.add('bg-emeraldDeep', 'text-alabaster', 'shadow-sm');
+        btnAdmin.classList.remove('text-charcoal/70');
+        btnStore.classList.remove('bg-emeraldDeep', 'text-alabaster', 'shadow-sm');
+        btnStore.classList.add('text-charcoal/70');
+        
+        renderAdminDashboard();
+      } else {
+        adminView.classList.add('hidden');
+        storeView.classList.remove('hidden');
+        navLinks.classList.remove('md:hidden');
+
+        btnStore.classList.add('bg-emeraldDeep', 'text-alabaster', 'shadow-sm');
+        btnStore.classList.remove('text-charcoal/70');
+        btnAdmin.classList.remove('bg-emeraldDeep', 'text-alabaster', 'shadow-sm');
+        btnAdmin.classList.add('text-charcoal/70');
+        
+        renderMenuGrid();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      lucide.createIcons();
+    }
+
+    function openAdminLockModal() {
+      const modal = document.getElementById('admin-lock-modal');
+      const input = document.getElementById('admin-pin-input');
+      const err = document.getElementById('admin-pin-error');
+      input.value = '';
+      err.classList.add('hidden');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => input.focus(), 100);
+      lucide.createIcons();
+    }
+
+    function closeAdminLockModal() {
+      const modal = document.getElementById('admin-lock-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function verifyAdminPin(e) {
+      e.preventDefault();
+      const entered = document.getElementById('admin-pin-input').value.trim();
+      const err = document.getElementById('admin-pin-error');
+      if (entered === adminPin) {
+        isAdminUnlocked = true;
+        sessionStorage.setItem('shb_admin_unlocked', 'true');
+        closeAdminLockModal();
+        updateAdminLockBadge();
+        switchAppView('admin');
+        showToast('Team Console unlocked');
+      } else {
+        err.classList.remove('hidden');
+        document.getElementById('admin-pin-input').value = '';
+        document.getElementById('admin-pin-input').focus();
+      }
+    }
+
+    function lockAdminPanel() {
+      isAdminUnlocked = false;
+      sessionStorage.removeItem('shb_admin_unlocked');
+      updateAdminLockBadge();
+      switchAppView('storefront');
+      showToast('Admin Panel locked');
+    }
+
+    function openChangePinModal() {
+      const modal = document.getElementById('change-pin-modal');
+      document.getElementById('new-team-pin').value = '';
+      document.getElementById('confirm-team-pin').value = '';
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeChangePinModal() {
+      const modal = document.getElementById('change-pin-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleUpdateTeamPin(e) {
+      e.preventDefault();
+      const newPin = document.getElementById('new-team-pin').value.trim();
+      const confirmPin = document.getElementById('confirm-team-pin').value.trim();
+      if (newPin !== confirmPin) {
+        showToast('PINs do not match. Please try again.');
+        return;
+      }
+      adminPin = newPin;
+      localStorage.setItem('shb_admin_pin_v1', adminPin);
+      closeChangePinModal();
+      showToast('Team Access PIN updated successfully!');
+    }
+
+    // =========================================================================
+    // STOREFRONT MENU & PLAN LOGIC
+    // =========================================================================
+    function setGlobalPlanMode(mode) {
+      globalPlanMode = mode;
+      const dailyBtn = document.getElementById('mode-daily-btn');
+      const monthlyBtn = document.getElementById('mode-monthly-btn');
+      const caption = document.getElementById('active-pricing-caption');
+
+      if (mode === 'daily') {
+        dailyBtn.className = 'px-5 py-3 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2 bg-emeraldDeep text-alabaster shadow';
+        monthlyBtn.className = 'px-5 py-3 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2 text-charcoal hover:bg-oatBeige/60';
+        caption.innerHTML = 'Currently showing <strong class="text-emeraldDeep">Daily Single Box</strong> pricing. Switch to Monthly Subscription anytime to save 20%.';
+      } else {
+        monthlyBtn.className = 'px-5 py-3 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2 bg-emeraldDeep text-alabaster shadow';
+        dailyBtn.className = 'px-5 py-3 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2 text-charcoal hover:bg-oatBeige/60';
+        caption.innerHTML = 'Currently showing <strong class="text-terracotta">Monthly Subscription (26 Mornings • 20% OFF)</strong> pricing.';
+      }
+      renderMenuGrid();
+    }
+
+    function filterMenuCategory(cat) {
+      activeCategory = cat;
+      document.querySelectorAll('.cat-filter-btn').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.className = 'cat-filter-btn active px-4 py-2 rounded-full text-xs font-semibold bg-emeraldDeep text-alabaster transition';
+        } else {
+          btn.className = 'cat-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-oatBeige text-charcoal hover:bg-emeraldDeep/10 transition';
+        }
+      });
+      renderMenuGrid();
+    }
+
+    function generateBowlArtSVG(category, accent) {
+      if (category === 'sprouts') {
+        return `
+          <svg class="w-28 h-28" viewBox="0 0 120 120" fill="none">
+            <circle cx="60" cy="60" r="52" fill="#EFE9DF"/>
+            <circle cx="60" cy="60" r="44" fill="#FAF7F2"/>
+            <path d="M40 65c8-15 24-18 35-5" stroke="#2E6F40" stroke-width="5" stroke-linecap="round"/>
+            <path d="M45 50c12-10 28-6 32 10" stroke="#48995E" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="48" cy="68" r="5" fill="#C73659"/>
+            <circle cx="72" cy="66" r="6" fill="#F29F38"/>
+            <circle cx="58" cy="46" r="4" fill="#A91D3A"/>
+            <ellipse cx="64" cy="75" rx="7" ry="4" fill="${accent}"/>
+          </svg>
+        `;
+      } else if (category === 'combo') {
+        return `
+          <svg class="w-28 h-28" viewBox="0 0 120 120" fill="none">
+            <rect x="14" y="24" width="92" height="72" rx="18" fill="#EFE9DF" stroke="#1B3B2B" stroke-width="2"/>
+            <line x1="60" y1="24" x2="60" y2="96" stroke="#1B3B2B" stroke-width="2" stroke-dasharray="3 3"/>
+            <circle cx="37" cy="60" r="16" fill="#E6DCCB"/>
+            <circle cx="34" cy="56" r="6" fill="#C73659"/>
+            <circle cx="42" cy="65" r="5" fill="#F29F38"/>
+            <circle cx="83" cy="60" r="16" fill="#D5E5D8"/>
+            <path d="M75 62c5-8 14-8 18 0" stroke="#2E6F40" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="84" cy="54" r="4" fill="${accent}"/>
+          </svg>
+        `;
+      }
+      return `
+        <svg class="w-28 h-28" viewBox="0 0 120 120" fill="none">
+          <circle cx="60" cy="60" r="52" fill="#EFE9DF"/>
+          <circle cx="60" cy="60" r="44" fill="#E6DCCB"/>
+          <circle cx="48" cy="52" r="11" fill="#7D2E46"/>
+          <circle cx="48" cy="52" r="7" fill="#D97B84"/>
+          <rect x="62" y="46" width="14" height="14" rx="4" fill="#F29F38"/>
+          <circle cx="56" cy="72" r="4.5" fill="#A91D3A"/>
+          <circle cx="68" cy="70" r="4" fill="#C73659"/>
+          <ellipse cx="44" cy="72" rx="6" ry="3" fill="${accent}"/>
+        </svg>
+      `;
+    }
+
+    function renderMenuGrid() {
+      const grid = document.getElementById('menu-grid');
+      const filtered = menuItems.filter(item => activeCategory === 'all' || item.category === activeCategory);
+
+      grid.innerHTML = filtered.map(item => {
+        const isMonthly = globalPlanMode === 'monthly';
+        const displayPrice = isMonthly ? getMonthlyPrice(item.dailyPrice) : item.dailyPrice;
+        const perBowlNote = isMonthly ? `(${formatINR(Math.round(displayPrice / 26))}/day × 26 days)` : 'Single morning box';
+
+        return `
+          <div class="group bg-white rounded-3xl border border-emeraldDeep/10 shadow-card hover:shadow-editorial transition-all duration-300 flex flex-col justify-between overflow-hidden ${!item.inStock ? 'opacity-65' : ''}">
+            <div>
+              <!-- Card Top Visual Band -->
+              <div class="bg-oatBeige/60 p-6 flex items-center justify-between relative">
+                <div>
+                  <span class="inline-block px-3 py-1 rounded-full bg-white text-emeraldDeep text-[11px] font-bold tracking-wide shadow-2xs">
+                    ${item.tag}
+                  </span>
+                  <div class="mt-3 flex items-center gap-2 text-xs font-medium text-mutedText">
+                    <span class="bg-white/80 px-2.5 py-1 rounded-lg">${item.calories}</span>
+                    <span class="bg-white/80 px-2.5 py-1 rounded-lg text-emeraldDeep font-semibold">${item.protein}</span>
+                  </div>
+                </div>
+                <div class="transform group-hover:scale-105 transition-transform duration-300">
+                  ${generateBowlArtSVG(item.category, item.accentColor)}
+                </div>
+              </div>
+
+              <!-- Card Content -->
+              <div class="p-6 pb-4">
+                <h3 class="font-serif text-xl font-bold text-emeraldDeep leading-snug">${item.name}</h3>
+                <p class="text-xs sm:text-sm text-mutedText mt-2 leading-relaxed">${item.description}</p>
+              </div>
+            </div>
+
+            <!-- Card Footer: Pricing & Plan Add Actions -->
+            <div class="px-6 pb-6 pt-3 border-t border-emeraldDeep/5">
+              <div class="flex items-end justify-between mb-4">
+                <div>
+                  <span class="text-[11px] uppercase tracking-wider font-semibold ${isMonthly ? 'text-terracotta' : 'text-mutedText'} block">
+                    ${isMonthly ? 'Monthly Subscription (20% Off)' : 'Daily One-Time Booking'}
+                  </span>
+                  <div class="flex items-baseline gap-2">
+                    <span class="font-serif text-2xl font-bold text-emeraldDeep">${formatINR(displayPrice)}</span>
+                    <span class="text-[11px] text-mutedText">${perBowlNote}</span>
+                  </div>
+                </div>
+              </div>
+
+              ${item.inStock ? `
+                <div class="grid grid-cols-2 gap-2">
+                  <button onclick="addToCart('${item.id}', 'daily')" class="py-2.5 px-3 rounded-xl text-xs font-semibold border transition flex items-center justify-center gap-1 ${!isMonthly ? 'bg-emeraldDeep text-alabaster border-emeraldDeep' : 'bg-alabaster text-emeraldDeep border-emeraldDeep/20 hover:bg-oatBeige'}">
+                    <span>+ Daily (${formatINR(item.dailyPrice)})</span>
+                  </button>
+                  <button onclick="addToCart('${item.id}', 'monthly')" class="py-2.5 px-3 rounded-xl text-xs font-semibold border transition flex items-center justify-center gap-1 ${isMonthly ? 'bg-terracotta text-white border-terracotta' : 'bg-oatBeige/70 text-charcoal border-emeraldDeep/15 hover:bg-terracotta hover:text-white'}">
+                    <span>+ Monthly</span>
+                  </button>
+                </div>
+              ` : `
+                <div class="w-full py-2.5 rounded-xl bg-oatBeige text-mutedText text-xs font-semibold text-center">
+                  Sold Out for Tomorrow Morning
+                </div>
+              `}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function quickAddHeroItem() {
+      addToCart('bowl-1', 'monthly');
+      toggleCartDrawer(true);
+    }
+
+    // =========================================================================
+    // CART & CHECKOUT DRAWER LOGIC
+    // =========================================================================
+    function addToCart(itemId, planType) {
+      const product = menuItems.find(m => m.id === itemId);
+      if (!product || !product.inStock) return;
+
+      const unitPrice = planType === 'monthly' ? getMonthlyPrice(product.dailyPrice) : product.dailyPrice;
+      const cartKey = `${itemId}-${planType}`;
+      const existing = cart.find(c => c.key === cartKey);
+
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          key: cartKey,
+          id: product.id,
+          name: product.name,
+          plan: planType,
+          unitPrice: unitPrice,
+          qty: 1
+        });
+      }
+
+      updateCartUI();
+      showToast(`Added ${product.name} (${planType === 'monthly' ? 'Monthly Plan' : 'Daily Box'})`);
+    }
+
+    function updateCartQty(cartKey, delta) {
+      const idx = cart.findIndex(c => c.key === cartKey);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalCount = cart.reduce((acc, item) => acc + item.qty, 0);
+      const totalAmount = cart.reduce((acc, item) => acc + (item.unitPrice * item.qty), 0);
+
+      document.getElementById('cart-count-badge').textContent = totalCount;
+      document.getElementById('cart-total-amount').textContent = formatINR(totalAmount);
+
+      const container = document.getElementById('cart-items-container');
+      const checkoutForm = document.getElementById('checkout-form');
+
+      if (cart.length === 0) {
+        checkoutForm.classList.add('hidden');
+        container.innerHTML = `
+          <div class="py-12 text-center space-y-3">
+            <div class="w-16 h-16 rounded-full bg-oatBeige mx-auto flex items-center justify-center text-emeraldDeep">
+              <i data-lucide="shopping-bag" class="w-7 h-7"></i>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-emeraldDeep">Your HealthyBox is Empty</h3>
+            <p class="text-xs text-mutedText max-w-xs mx-auto">
+              Select a Daily Tasting Box or a 26-Day Monthly Subscription from our curated oats & sprouts menu.
+            </p>
+            <button onclick="toggleCartDrawer(false)" class="mt-2 px-5 py-2.5 rounded-full bg-emeraldDeep text-alabaster text-xs font-semibold">
+              Explore Menu
+            </button>
+          </div>
+        `;
+      } else {
+        checkoutForm.classList.remove('hidden');
+        container.innerHTML = cart.map(item => `
+          <div class="p-3.5 rounded-2xl bg-white border border-emeraldDeep/10 flex items-center justify-between gap-3">
+            <div class="flex-1">
+              <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${item.plan === 'monthly' ? 'bg-terracotta/15 text-terracotta' : 'bg-oatBeige text-emeraldDeep'}">
+                ${item.plan === 'monthly' ? 'Monthly Plan (26 Days)' : 'Daily Single Box'}
+              </span>
+              <h4 class="font-serif text-sm font-bold text-emeraldDeep mt-1">${item.name}</h4>
+              <p class="text-xs font-semibold text-charcoal mt-0.5">${formatINR(item.unitPrice)} <span class="text-mutedText font-normal">× ${item.qty}</span></p>
+            </div>
+            <div class="flex items-center gap-2 bg-oatBeige rounded-full px-2 py-1">
+              <button type="button" onclick="updateCartQty('${item.key}', -1)" class="w-6 h-6 rounded-full bg-white text-emeraldDeep font-bold text-xs flex items-center justify-center shadow-2xs">-</button>
+              <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+              <button type="button" onclick="updateCartQty('${item.key}', 1)" class="w-6 h-6 rounded-full bg-emeraldDeep text-white font-bold text-xs flex items-center justify-center">+</button>
+            </div>
+          </div>
+        `).join('');
+      }
+      lucide.createIcons();
+    }
+
+    function toggleCartDrawer(open) {
+      const drawer = document.getElementById('cart-drawer');
+      const backdrop = document.getElementById('cart-drawer-backdrop');
+      if (open) {
+        backdrop.classList.remove('hidden');
+        drawer.classList.remove('translate-x-full');
+      } else {
+        backdrop.classList.add('hidden');
+        drawer.classList.add('translate-x-full');
+      }
+    }
+
+    // Quick-Select Locality Helper for Siddipet
+    function selectSiddipetLocality(localityText) {
+      const addrInput = document.getElementById('cust-address');
+      const currentVal = addrInput.value.trim();
+      if (!currentVal) {
+        addrInput.value = localityText;
+      } else if (!currentVal.includes(localityText)) {
+        addrInput.value = `${currentVal}, ${localityText}`;
+      }
+      document.getElementById('cust-city-pincode').value = 'Siddipet - 502103';
+      showToast(`Selected ${localityText}`);
+    }
+
+    // GPS Location Capture (Centered on Siddipet 18.1019, 78.8520 fallback)
+    function detectUserLocation() {
+      const statusText = document.getElementById('gps-status-text');
+      const pinInput = document.getElementById('cust-location-pin');
+
+      if (!navigator.geolocation) {
+        pinInput.value = '18.1019, 78.8520';
+        statusText.textContent = 'GPS not supported — defaulted to Siddipet Center (18.1019, 78.8520).';
+        return;
+      }
+
+      statusText.textContent = 'Acquiring high-accuracy GPS coordinates in Siddipet...';
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = pos.coords.latitude.toFixed(5);
+          const lng = pos.coords.longitude.toFixed(5);
+          pinInput.value = `${lat}, ${lng}`;
+          statusText.innerHTML = `<span class="text-emerald-700 font-semibold">✓ Live GPS Pin Locked (${lat}, ${lng})</span>`;
+          showToast('Delivery GPS coordinates captured!');
+        },
+        () => {
+          // Graceful fallback centered on Siddipet, Telangana (502103)
+          pinInput.value = '18.1019, 78.8520';
+          statusText.textContent = 'Centered on Siddipet, Telangana 502103 (18.1019, 78.8520).';
+          showToast('Defaulted pin to Siddipet (502103)');
+        },
+        { timeout: 6000 }
+      );
+    }
+
+    // Submit Order & Sync to Admin Panel
+    function handleOrderSubmit(e) {
+      e.preventDefault();
+      if (cart.length === 0) return;
+
+      const name = document.getElementById('cust-name').value.trim();
+      const phone = document.getElementById('cust-phone').value.trim();
+      const rawAddress = document.getElementById('cust-address').value.trim();
+      const cityPincode = document.getElementById('cust-city-pincode').value.trim() || 'Siddipet - 502103';
+      const address = rawAddress.toLowerCase().includes('502103') ? rawAddress : `${rawAddress}, ${cityPincode}`;
+      const locationPin = document.getElementById('cust-location-pin').value.trim() || '18.1019, 78.8520';
+      const startDate = document.getElementById('order-date').value;
+      const slot = document.getElementById('order-slot').value;
+      const paymentMethod = document.querySelector('input[name="payment-method"]:checked').value;
+
+      const totalAmount = cart.reduce((acc, item) => acc + (item.unitPrice * item.qty), 0);
+      const hasMonthly = cart.some(i => i.plan === 'monthly');
+      const hasDaily = cart.some(i => i.plan === 'daily');
+      const planType = hasMonthly && hasDaily ? 'monthly' : (hasMonthly ? 'monthly' : 'daily');
+
+      // Generate Google Maps URL from coordinates or Siddipet address query
+      const coordMatch = locationPin.match(/(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)/);
+      const mapUrl = coordMatch
+        ? `https://www.google.com/maps?q=${coordMatch[1]},${coordMatch[2]}`
+        : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(locationPin + ' ' + address)}`;
+
+      const orderId = 'AB-' + (1043 + orders.length);
+      const nowStr = new Date().toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+
+      const newOrder = {
+        id: orderId,
+        createdAt: nowStr,
+        startDate,
+        slot,
+        customerName: name,
+        phone,
+        address,
+        locationPin,
+        mapUrl,
+        planType,
+        items: cart.map(c => ({ name: c.name, plan: c.plan, qty: c.qty, unitPrice: c.unitPrice })),
+        totalAmount,
+        paymentMethod,
+        status: 'Confirmed'
+      };
+
+      orders.unshift(newOrder);
+      localStorage.setItem('aurabowl_orders_siddipet_v1', JSON.stringify(orders));
+
+      // Clear Cart & Close Drawer
+      cart = [];
+      updateCartUI();
+      toggleCartDrawer(false);
+      renderAdminDashboard();
+
+      // Show Receipt Modal
+      document.getElementById('receipt-order-id').textContent = `#${orderId}`;
+      document.getElementById('receipt-details-box').innerHTML = `
+        <div class="flex justify-between"><span class="text-mutedText">Customer:</span><strong>${name} (${phone})</strong></div>
+        <div class="flex justify-between"><span class="text-mutedText">Start Date & Slot:</span><strong>${startDate} • ${slot}</strong></div>
+        <div class="flex justify-between"><span class="text-mutedText">Service Area:</span><strong>${cityPincode}</strong></div>
+        <div class="flex justify-between"><span class="text-mutedText">Plan Type:</span><strong class="uppercase text-terracotta">${planType}</strong></div>
+        <div class="flex justify-between"><span class="text-mutedText">Location Pin:</span><strong class="truncate max-w-[180px]">${locationPin}</strong></div>
+        <div class="flex justify-between pt-1.5 border-t border-emeraldDeep/10"><span class="text-mutedText">Total Amount:</span><strong class="text-emeraldDeep text-sm">${formatINR(totalAmount)}</strong></div>
+      `;
+      const receiptModal = document.getElementById('receipt-modal');
+      receiptModal.classList.remove('hidden');
+      receiptModal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeReceiptModal() {
+      const receiptModal = document.getElementById('receipt-modal');
+      receiptModal.classList.add('hidden');
+      receiptModal.classList.remove('flex');
+    }
+
+    function closeReceiptAndViewAdmin() {
+      closeReceiptModal();
+      switchAppView('admin');
+    }
+
+    // =========================================================================
+    // ADMIN DASHBOARD LOGIC
+    // =========================================================================
+    function renderAdminDashboard() {
+      // Update KPI Cards
+      const totalOrders = orders.length;
+      const monthlyCount = orders.filter(o => o.planType === 'monthly').length;
+      const dailyCount = orders.filter(o => o.planType === 'daily').length;
+      const totalRevenue = orders.reduce((sum, o) => sum + Number(o.totalAmount), 0);
+
+      document.getElementById('kpi-total-orders').textContent = totalOrders;
+      document.getElementById('kpi-monthly-orders').textContent = monthlyCount;
+      document.getElementById('kpi-daily-orders').textContent = dailyCount;
+      document.getElementById('kpi-total-revenue').textContent = formatINR(totalRevenue);
+      document.getElementById('admin-badge-count').textContent = totalOrders;
+      document.getElementById('menu-count-label').textContent = menuItems.length;
+
+      renderAdminOrders();
+      renderAdminMenuManager();
+    }
+
+    function switchAdminSubTab(tab) {
+      const ordersPanel = document.getElementById('admin-orders-panel');
+      const menuPanel = document.getElementById('admin-menu-panel');
+      const tabOrders = document.getElementById('admin-tab-orders');
+      const tabMenu = document.getElementById('admin-tab-menu');
+
+      if (tab === 'orders') {
+        ordersPanel.classList.remove('hidden');
+        menuPanel.classList.add('hidden');
+        tabOrders.className = 'px-4 py-2 rounded-full text-sm font-semibold bg-emeraldDeep text-alabaster transition';
+        tabMenu.className = 'px-4 py-2 rounded-full text-sm font-semibold bg-oatBeige text-charcoal hover:bg-emeraldDeep/10 transition';
+      } else {
+        menuPanel.classList.remove('hidden');
+        ordersPanel.classList.add('hidden');
+        tabMenu.className = 'px-4 py-2 rounded-full text-sm font-semibold bg-emeraldDeep text-alabaster transition';
+        tabOrders.className = 'px-4 py-2 rounded-full text-sm font-semibold bg-oatBeige text-charcoal hover:bg-emeraldDeep/10 transition';
+      }
+    }
+
+    function setAdminOrderFilter(filterVal) {
+      adminOrderFilter = filterVal;
+      document.querySelectorAll('.admin-filter-pill').forEach(btn => {
+        if (btn.dataset.filter === filterVal) {
+          btn.className = 'admin-filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-emeraldDeep text-alabaster';
+        } else {
+          btn.className = 'admin-filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-oatBeige text-charcoal hover:bg-emeraldDeep/10';
+        }
+      });
+      renderAdminOrders();
+    }
+
+    function renderAdminOrders() {
+      const tbody = document.getElementById('admin-orders-tbody');
+      const emptyState = document.getElementById('admin-empty-state');
+      const searchQuery = (document.getElementById('admin-search-input')?.value || '').toLowerCase();
+
+      const filtered = orders.filter(order => {
+        const matchesFilter =
+          adminOrderFilter === 'all' ||
+          order.planType === adminOrderFilter ||
+          order.status === adminOrderFilter;
+
+        const matchesSearch =
+          order.customerName.toLowerCase().includes(searchQuery) ||
+          order.phone.toLowerCase().includes(searchQuery) ||
+          order.address.toLowerCase().includes(searchQuery) ||
+          order.id.toLowerCase().includes(searchQuery);
+
+        return matchesFilter && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      tbody.innerHTML = filtered.map(order => {
+        const cleanPhone = order.phone.replace(/[^0-9]/g, '');
+        const statusColors = {
+          'Confirmed': 'bg-amber-100 text-amber-900 border-amber-300',
+          'Preparing': 'bg-blue-100 text-blue-900 border-blue-300',
+          'Out for Delivery': 'bg-purple-100 text-purple-900 border-purple-300',
+          'Delivered': 'bg-emerald-100 text-emerald-900 border-emerald-300'
+        };
+
+        return `
+          <tr class="hover:bg-alabaster/80 transition align-top">
+            <!-- Order ID & Schedule -->
+            <td class="py-4 px-5 whitespace-nowrap">
+              <span class="font-bold text-emeraldDeep block">#${order.id}</span>
+              <span class="text-[11px] text-mutedText block mt-0.5">Booked: ${order.createdAt}</span>
+              <span class="inline-flex items-center gap-1 mt-1.5 px-2 py-0.5 rounded-md bg-oatBeige text-[11px] font-semibold text-charcoal">
+                <i data-lucide="clock" class="w-3 h-3 text-terracotta"></i> ${order.slot}
+              </span>
+              <span class="text-[11px] text-mutedText block mt-1">Starts: <strong>${order.startDate}</strong></span>
+            </td>
+
+            <!-- Customer & Contact Actions -->
+            <td class="py-4 px-5">
+              <p class="font-bold text-charcoal">${order.customerName}</p>
+              <a href="tel:${order.phone}" class="text-xs font-semibold text-emeraldDeep hover:underline flex items-center gap-1 mt-1">
+                <i data-lucide="phone" class="w-3 h-3 text-terracotta"></i> ${order.phone}
+              </a>
+              <a href="https://wa.me/${cleanPhone}?text=${encodeURIComponent(`Hello ${order.customerName}, your Siddipet Healthy Bowl (#${order.id}) is scheduled for ${order.slot}!`)}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 mt-2 px-2.5 py-1 rounded-full bg-emerald-700 text-white text-[11px] font-semibold hover:bg-emerald-800 transition">
+                <i data-lucide="message-circle" class="w-3 h-3"></i> WhatsApp Rider Note
+              </a>
+            </td>
+
+            <!-- Address & Map Pin -->
+            <td class="py-4 px-5 max-w-xs">
+              <p class="text-xs text-charcoal leading-relaxed">${order.address}</p>
+              <div class="mt-2 flex flex-wrap items-center gap-2">
+                <span class="text-[11px] text-mutedText bg-alabaster px-2 py-0.5 rounded border border-emeraldDeep/10 truncate max-w-[160px]">
+                  📍 ${order.locationPin}
+                </span>
+                <a href="${order.mapUrl}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-[11px] font-bold text-terracotta hover:underline">
+                  <span>Open Maps</span>
+                  <i data-lucide="external-link" class="w-3 h-3"></i>
+                </a>
+              </div>
+            </td>
+
+            <!-- Ordered Items & Plan Badge -->
+            <td class="py-4 px-5 max-w-xs">
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider mb-1.5 ${order.planType === 'monthly' ? 'bg-terracotta text-white' : 'bg-emeraldDeep text-alabaster'}">
+                ${order.planType === 'monthly' ? 'Monthly Subscription (26d)' : 'Daily Single Booking'}
+              </span>
+              <ul class="space-y-1 text-xs text-charcoal">
+                ${order.items.map(it => `
+                  <li class="leading-snug">• <strong>${it.qty}×</strong> ${it.name} <span class="text-mutedText">(${it.plan})</span></li>
+                `).join('')}
+              </ul>
+            </td>
+
+            <!-- Amount & Payment -->
+            <td class="py-4 px-5 whitespace-nowrap">
+              <span class="font-serif text-lg font-bold text-emeraldDeep block">${formatINR(order.totalAmount)}</span>
+              <span class="text-[11px] text-mutedText">${order.paymentMethod}</span>
+            </td>
+
+            <!-- Interactive Status Dropdown -->
+            <td class="py-4 px-5 whitespace-nowrap">
+              <select onchange="updateOrderStatus('${order.id}', this.value)" class="px-3 py-1.5 rounded-full text-xs font-bold border cursor-pointer focus:outline-none ${statusColors[order.status] || 'bg-oatBeige'}">
+                <option value="Confirmed" ${order.status === 'Confirmed' ? 'selected' : ''}>Confirmed</option>
+                <option value="Preparing" ${order.status === 'Preparing' ? 'selected' : ''}>Preparing</option>
+                <option value="Out for Delivery" ${order.status === 'Out for Delivery' ? 'selected' : ''}>Out for Delivery</option>
+                <option value="Delivered" ${order.status === 'Delivered' ? 'selected' : ''}>Delivered</option>
+              </select>
+            </td>
+          </tr>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function updateOrderStatus(orderId, newStatus) {
+      const target = orders.find(o => o.id === orderId);
+      if (target) {
+        target.status = newStatus;
+        localStorage.setItem('aurabowl_orders_siddipet_v1', JSON.stringify(orders));
+        renderAdminOrders();
+        showToast(`Order #${orderId} updated to "${newStatus}"`);
+      }
+    }
+
+    // Admin Menu Manager
+    function renderAdminMenuManager() {
+      const grid = document.getElementById('admin-menu-grid');
+      grid.innerHTML = menuItems.map(item => `
+        <div class="bg-white p-5 rounded-2xl border border-emeraldDeep/10 shadow-sm flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-terracotta">${item.category}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${item.inStock ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'}">
+                ${item.inStock ? 'In Stock' : 'Sold Out'}
+              </span>
+            </div>
+            <h4 class="font-serif text-lg font-bold text-emeraldDeep mt-1">${item.name}</h4>
+            <p class="text-xs text-mutedText mt-1 line-clamp-2">${item.description}</p>
+          </div>
+          <div class="pt-3 border-t border-emeraldDeep/10 flex items-center justify-between">
+            <div class="text-xs">
+              <span class="block text-mutedText">Daily: <strong class="text-charcoal">${formatINR(item.dailyPrice)}</strong></span>
+              <span class="block text-mutedText">Monthly: <strong class="text-terracotta">${formatINR(getMonthlyPrice(item.dailyPrice))}</strong></span>
+            </div>
+            <button onclick="toggleItemStock('${item.id}')" class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-emeraldDeep/20 hover:bg-oatBeige transition">
+              ${item.inStock ? 'Mark Sold Out' : 'Restock Item'}
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleItemStock(itemId) {
+      const item = menuItems.find(m => m.id === itemId);
+      if (item) {
+        item.inStock = !item.inStock;
+        localStorage.setItem('aurabowl_menu_v2', JSON.stringify(menuItems));
+        renderAdminMenuManager();
+        renderMenuGrid();
+        showToast(`${item.name} is now ${item.inStock ? 'In Stock' : 'Sold Out'}`);
+      }
+    }
+
+    function openAddMenuModal() {
+      const modal = document.getElementById('add-menu-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAddMenuModal() {
+      const modal = document.getElementById('add-menu-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleAddNewMenuItem(e) {
+      e.preventDefault();
+      const name = document.getElementById('new-item-name').value.trim();
+      const category = document.getElementById('new-item-category').value;
+      const dailyPrice = Number(document.getElementById('new-item-price').value);
+      const calories = document.getElementById('new-item-cal').value.trim() || '350 kcal';
+      const protein = document.getElementById('new-item-protein').value.trim() || '20g Protein';
+      const description = document.getElementById('new-item-desc').value.trim();
+
+      const newBox = {
+        id: 'bowl-' + Date.now(),
+        name,
+        category,
+        tag: 'New Arrival',
+        dailyPrice,
+        calories,
+        protein,
+        inStock: true,
+        accentColor: '#C87D4B',
+        description
+      };
+
+      menuItems.unshift(newBox);
+      localStorage.setItem('aurabowl_menu_v2', JSON.stringify(menuItems));
+      closeAddMenuModal();
+      e.target.reset();
+      renderMenuGrid();
+      renderAdminDashboard();
+      showToast(`Published "${name}" to storefront!`);
+    }
+
+    // Toast Helper
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'bg-emeraldDeep text-alabaster px-4 py-3 rounded-2xl shadow-xl border border-white/10 text-xs font-semibold flex items-center gap-2 transition-all duration-300';
+      toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-terracotta"></span><span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+  </script>
+</body>
+</html>
