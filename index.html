@@ -3,7 +3,44 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Siddipet Healthy Bowl — Artisanal Oats & Sprouts HealthyBox</title>
+  <title>Siddipet Healthy Bowl — Artisanal Oats & Sprouts HealthyBox (502103)</title>
+  <meta name="description" content="Siddipet Healthy Bowl — Fresh morning delivery of healthy oats with fruits and living sprouts breakfast boxes in Vagdevi Nagar, Near Savitha Petrol Pump, Siddipet 502103. Daily booking & monthly subscriptions." />
+  <meta name="keywords" content="Siddipet Healthy Bowl, healthy breakfast Siddipet, oats and sprouts Siddipet 502103, healthy food delivery Siddipet, Vagdevi Nagar Siddipet breakfast" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://rohithreddymatta.github.io/siddipet-healthy-bowl/" />
+
+  <!-- Open Graph / Social Sharing Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Siddipet Healthy Bowl — Fresh Oats & Sprouts Breakfast Delivery" />
+  <meta property="og:description" content="Artisanal overnight oats with exotic fruits & living sprouts delivered every morning in Siddipet (502103). Daily boxes & monthly subscriptions." />
+  <meta property="og:url" content="https://rohithreddymatta.github.io/siddipet-healthy-bowl/" />
+  <meta property="og:site_name" content="Siddipet Healthy Bowl" />
+
+  <!-- Local Business Schema (Helps Google Search & Local SEO) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FoodEstablishment",
+    "name": "Siddipet Healthy Bowl",
+    "description": "Fresh morning delivery of artisanal overnight oats with fruits and organic sprouts breakfast boxes in Siddipet, Telangana.",
+    "url": "https://rohithreddymatta.github.io/siddipet-healthy-bowl/",
+    "servesCuisine": ["Healthy Breakfast", "Oats & Fruits", "Organic Sprouts"],
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Vagdevi Nagar, Near Savitha Petrol Pump",
+      "addressLocality": "Siddipet",
+      "addressRegion": "Telangana",
+      "postalCode": "502103",
+      "addressCountry": "IN"
+    },
+    "areaServed": {
+      "@type": "City",
+      "name": "Siddipet"
+    },
+    "priceRange": "₹199 - ₹329"
+  }
+  </script>
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
@@ -46,7 +83,6 @@
       color: #1E2421;
       font-family: 'Plus Jakarta Sans', sans-serif;
     }
-    /* Custom subtle scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -74,7 +110,7 @@
   <header class="sticky top-0 z-40 glass-nav border-b border-emeraldDeep/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-20">
-        
+
         <!-- Brand Identity -->
         <div class="flex items-center gap-3 cursor-pointer" onclick="switchAppView('storefront')">
           <div class="w-10 h-10 rounded-full bg-emeraldDeep flex items-center justify-center text-alabaster shadow-md">
@@ -93,13 +129,13 @@
 
         <!-- Center Navigation Links (Visible in Storefront Mode) -->
         <nav id="storefront-nav-links" class="hidden md:flex items-center gap-8 text-sm font-medium text-charcoal/80">
-          <a href="#menu-section" class="hover:text-emeraldDeep transition">Curated Bowls</a>
-          <a href="#plans-section" class="hover:text-emeraldDeep transition">Subscription Plans</a>
-          <a href="#philosophy-section" class="hover:text-emeraldDeep transition">Why Sprouts & Oats</a>
+          <a href="#menu-section" class="hover:text-emeraldDeep transition">Breakfast Menu</a>
+          <a href="#plans-section" class="hover:text-emeraldDeep transition">Daily vs Monthly</a>
+          <a href="#philosophy-section" class="hover:text-emeraldDeep transition">Our Philosophy</a>
         </nav>
 
-        <!-- Right Controls: Mode Switcher + Cart -->
-        <div class="flex items-center gap-2 sm:gap-4">
+        <!-- Right Controls: Mode Switcher + User Sign-In + Cart -->
+        <div class="flex items-center gap-2 sm:gap-3">
           <!-- Storefront / Admin Switch Pill -->
           <div class="bg-oatBeige p-1 rounded-full border border-emeraldDeep/10 flex items-center text-xs sm:text-sm font-semibold">
             <button id="btn-view-store" onclick="switchAppView('storefront')" class="px-3 sm:px-4 py-1.5 rounded-full bg-emeraldDeep text-alabaster shadow-sm transition-all flex items-center gap-1.5">
@@ -112,6 +148,12 @@
               <span id="admin-badge-count" class="ml-0.5 bg-terracotta text-white text-[10px] px-1.5 py-0.2 rounded-full">4</span>
             </button>
           </div>
+
+          <!-- Customer Sign In / Profile Button -->
+          <button id="user-auth-btn" onclick="handleUserAuthNavClick()" class="px-3 sm:px-4 py-2 rounded-full bg-oatBeige hover:bg-emeraldDeep/10 border border-emeraldDeep/15 text-emeraldDeep text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+            <i data-lucide="user-circle" class="w-4 h-4 text-terracotta"></i>
+            <span id="user-auth-btn-label">Sign In</span>
+          </button>
 
           <!-- Cart Trigger Button -->
           <button id="cart-trigger-btn" onclick="toggleCartDrawer(true)" class="relative p-2.5 sm:px-4 sm:py-2.5 rounded-full bg-emeraldDeep text-alabaster hover:bg-emeraldLight transition shadow-md flex items-center gap-2">
@@ -128,27 +170,27 @@
   <!-- VIEW 1: CUSTOMER STOREFRONT                                           -->
   <!-- ===================================================================== -->
   <main id="storefront-view" class="block">
-    
+
     <!-- Editorial Hero Section -->
     <section class="relative overflow-hidden pt-8 pb-16 lg:pt-14 lg:pb-24 border-b border-emeraldDeep/10">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          
+
           <!-- Left Copy -->
           <div class="lg:col-span-7 space-y-6">
             <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-oatBeige border border-emeraldDeep/10 text-emeraldDeep text-xs font-semibold tracking-wide uppercase">
               <span class="w-2 h-2 rounded-full bg-terracotta animate-pulse"></span>
               Fresh Morning Delivery • Siddipet (502103)
             </div>
-            
+
             <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-emeraldDeep leading-[1.12]">
               Morning Rituals Crafted in <span class="italic font-normal text-terracotta">Oats & Living Sprouts.</span>
             </h1>
-            
+
             <p class="text-base sm:text-lg text-mutedText max-w-xl leading-relaxed">
               Fresh Morning Delivery across Siddipet (502103) — elevate your mornings with chef-curated overnight rolled oats, orchard-fresh exotic fruits, and lightly steamed herb-infused organic sprouts. Book a single tasting box or subscribe monthly.
             </p>
-            
+
             <div class="flex flex-wrap items-center gap-4 pt-2">
               <a href="#menu-section" onclick="setGlobalPlanMode('daily')" class="px-7 py-3.5 rounded-full bg-emeraldDeep text-alabaster font-semibold text-sm hover:bg-emeraldLight transition shadow-lg shadow-emeraldDeep/15 flex items-center gap-2">
                 <span>Order Daily Box</span>
@@ -180,7 +222,6 @@
           <!-- Right Visual Editorial Showcase Card -->
           <div class="lg:col-span-5">
             <div class="relative rounded-3xl bg-emeraldDeep p-6 sm:p-8 text-alabaster shadow-editorial overflow-hidden">
-              <!-- Decorative Organic Circles -->
               <div class="absolute -top-16 -right-16 w-56 h-56 rounded-full bg-terracotta/20 blur-2xl"></div>
               <div class="absolute -bottom-16 -left-16 w-56 h-56 rounded-full bg-emeraldLight/50 blur-2xl"></div>
 
@@ -196,25 +237,19 @@
                     <circle cx="120" cy="120" r="108" fill="#FAF7F2" fill-opacity="0.06" stroke="#C87D4B" stroke-opacity="0.4" stroke-dasharray="4 4"/>
                     <circle cx="120" cy="120" r="86" fill="#EFE9DF"/>
                     <circle cx="120" cy="120" r="76" fill="#FAF7F2"/>
-                    <!-- Oats & Chia base -->
                     <circle cx="120" cy="120" r="68" fill="#E6DCCB"/>
-                    <!-- Fig slices -->
                     <circle cx="95" cy="95" r="20" fill="#7D2E46"/>
                     <circle cx="95" cy="95" r="15" fill="#D97B84"/>
                     <circle cx="95" cy="95" r="6" fill="#F4C2C2"/>
-                    <!-- Sprouts & Microgreens -->
                     <path d="M135 85C145 75 162 82 158 96C154 110 138 104 135 85Z" fill="#2E6F40"/>
                     <path d="M148 105C162 102 172 115 162 126C152 137 142 122 148 105Z" fill="#3E8E52"/>
                     <path d="M128 102C136 92 148 96 144 108C140 120 126 112 128 102Z" fill="#52A868"/>
-                    <!-- Mango / Papaya cubes -->
                     <rect x="82" y="128" width="22" height="22" rx="6" transform="rotate(-12 82 128)" fill="#F29F38"/>
                     <rect x="108" y="138" width="20" height="20" rx="6" transform="rotate(15 108 138)" fill="#E67E22"/>
-                    <!-- Pomegranate jewels -->
                     <circle cx="136" cy="142" r="5" fill="#A91D3A"/>
                     <circle cx="146" cy="135" r="4.5" fill="#C73659"/>
                     <circle cx="126" cy="130" r="4" fill="#A91D3A"/>
                     <circle cx="116" cy="112" r="4.5" fill="#C73659"/>
-                    <!-- Almond slivers -->
                     <ellipse cx="115" cy="80" rx="8" ry="4" transform="rotate(25 115 80)" fill="#C87D4B"/>
                     <ellipse cx="80" cy="115" rx="7" ry="3.5" transform="rotate(-30 80 115)" fill="#C87D4B"/>
                   </svg>
@@ -279,7 +314,7 @@
     <!-- Curated Menu Catalog -->
     <section id="menu-section" class="py-16 lg:py-20">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         <!-- Category Filters & Mode Indicator -->
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div>
@@ -299,9 +334,7 @@
         </div>
 
         <!-- Product Grid -->
-        <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          <!-- Dynamically populated by JS -->
-        </div>
+        <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
       </div>
     </section>
 
@@ -354,7 +387,7 @@
           <span class="font-serif text-xl font-bold text-emeraldDeep">Siddipet Healthy Bowl</span>
           <span class="text-xs text-mutedText">• Fresh Oats & Sprouts Subscriptions</span>
         </div>
-        <p class="text-xs text-mutedText text-center sm:text-right">Siddipet Healthy Bowl Kitchen, Siddipet, Telangana – 502103 • FSSAI Certified Kitchen • Daily Morning Doorstep Delivery</p>
+        <p class="text-xs text-mutedText text-center sm:text-right">Vagdevi Nagar, Near Savitha Petrol Pump, Siddipet, Telangana – 502103 • FSSAI Certified Kitchen • Daily Morning Doorstep Delivery</p>
       </div>
     </footer>
   </main>
@@ -428,17 +461,21 @@
             <span class="p-2 rounded-xl bg-emeraldDeep text-alabaster"><i data-lucide="indian-rupee" class="w-4 h-4"></i></span>
           </div>
           <p id="kpi-total-revenue" class="font-serif text-3xl font-bold text-emeraldDeep mt-2">₹0</p>
-          <p class="text-xs text-mutedText mt-1">Confirmed & active bookings</p>
+          <p class="text-xs text-mutedText mt-1">Daily + Monthly subscriptions</p>
         </div>
       </div>
 
-      <!-- Admin Sub-Navigation Tabs (Orders vs Menu Availability) -->
-      <div class="mt-8 flex items-center gap-4 border-b border-emeraldDeep/10 pb-3">
-        <button id="admin-tab-orders" onclick="switchAdminSubTab('orders')" class="px-4 py-2 rounded-full text-sm font-semibold bg-emeraldDeep text-alabaster transition">
-          Customer Orders & Locations
+      <!-- Admin Sub-Navigation Tabs (Orders vs Registered Users vs Menu Availability) -->
+      <div class="mt-8 flex flex-wrap items-center gap-3 border-b border-emeraldDeep/10 pb-3">
+        <button id="admin-tab-orders" onclick="switchAdminSubTab('orders')" class="px-4 py-2 rounded-full text-sm font-semibold bg-emeraldDeep text-alabaster transition flex items-center gap-1.5">
+          <span>Customer Orders & Locations</span>
         </button>
-        <button id="admin-tab-menu" onclick="switchAdminSubTab('menu')" class="px-4 py-2 rounded-full text-sm font-semibold bg-oatBeige text-charcoal hover:bg-emeraldDeep/10 transition">
-          Menu & Stock Control (<span id="menu-count-label">6</span>)
+        <button id="admin-tab-users" onclick="switchAdminSubTab('users')" class="px-4 py-2 rounded-full text-sm font-semibold bg-oatBeige text-charcoal hover:bg-emeraldDeep/10 transition flex items-center gap-1.5">
+          <i data-lucide="users" class="w-4 h-4 text-terracotta"></i>
+          <span>Logged-In Users (<span id="users-count-label">0</span>)</span>
+        </button>
+        <button id="admin-tab-menu" onclick="switchAdminSubTab('menu')" class="px-4 py-2 rounded-full text-sm font-semibold bg-oatBeige text-charcoal hover:bg-emeraldDeep/10 transition flex items-center gap-1.5">
+          <span>Menu & Stock Control (<span id="menu-count-label">6</span>)</span>
         </button>
       </div>
 
@@ -450,47 +487,77 @@
             <button onclick="setAdminOrderFilter('all')" class="admin-filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-emeraldDeep text-alabaster" data-filter="all">All Orders</button>
             <button onclick="setAdminOrderFilter('monthly')" class="admin-filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-oatBeige text-charcoal hover:bg-emeraldDeep/10" data-filter="monthly">Monthly Subscriptions</button>
             <button onclick="setAdminOrderFilter('daily')" class="admin-filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-oatBeige text-charcoal hover:bg-emeraldDeep/10" data-filter="daily">Daily Bookings</button>
-            <button onclick="setAdminOrderFilter('Confirmed')" class="admin-filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-oatBeige text-charcoal hover:bg-emeraldDeep/10" data-filter="Confirmed">New / Confirmed</button>
+            <button onclick="setAdminOrderFilter('Confirmed')" class="admin-filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-oatBeige text-charcoal hover:bg-emeraldDeep/10" data-filter="Confirmed">Confirmed</button>
             <button onclick="setAdminOrderFilter('Out for Delivery')" class="admin-filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-oatBeige text-charcoal hover:bg-emeraldDeep/10" data-filter="Out for Delivery">Out for Delivery</button>
           </div>
 
-          <div class="relative w-full lg:w-72">
+          <div class="relative w-full lg:w-80">
             <i data-lucide="search" class="w-4 h-4 text-mutedText absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-            <input id="admin-search-input" type="text" oninput="renderAdminOrders()" placeholder="Search name, phone, area..." class="w-full pl-10 pr-4 py-2 rounded-full bg-alabaster border border-emeraldDeep/15 text-sm focus:outline-none focus:border-emeraldDeep" />
+            <input id="admin-search-input" type="text" oninput="renderAdminOrders()" placeholder="Search customer, phone, address, ID..." class="w-full pl-10 pr-4 py-2 rounded-full bg-alabaster border border-emeraldDeep/15 text-sm focus:outline-none focus:border-emeraldDeep" />
           </div>
         </div>
 
-        <!-- Orders Table Container -->
+        <!-- Orders Table -->
         <div class="bg-white rounded-3xl border border-emeraldDeep/10 shadow-card overflow-hidden">
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
               <thead>
                 <tr class="bg-oatBeige/80 border-b border-emeraldDeep/10 text-[11px] uppercase tracking-wider text-emeraldDeep font-bold">
-                  <th class="py-4 px-5">Order ID & Date</th>
+                  <th class="py-4 px-5">Order & Slot</th>
                   <th class="py-4 px-5">Customer & Contact</th>
                   <th class="py-4 px-5">Delivery Location & Map</th>
-                  <th class="py-4 px-5">HealthyBox Items & Plan</th>
+                  <th class="py-4 px-5">Plan & HealthyBoxes</th>
                   <th class="py-4 px-5">Amount</th>
-                  <th class="py-4 px-5">Dispatch Status</th>
+                  <th class="py-4 px-5">Status</th>
                 </tr>
               </thead>
-              <tbody id="admin-orders-tbody" class="divide-y divide-emeraldDeep/10 text-sm">
-                <!-- Populated dynamically via JS -->
-              </tbody>
+              <tbody id="admin-orders-tbody" class="divide-y divide-emeraldDeep/10 text-sm"></tbody>
             </table>
           </div>
-          <div id="admin-empty-state" class="hidden py-12 text-center text-mutedText">
-            <p class="font-serif text-lg text-emeraldDeep">No matching orders found</p>
-            <p class="text-xs mt-1">Try clearing your search or switching filter pills.</p>
+          <div id="admin-empty-state" class="hidden py-14 text-center text-mutedText">
+            <p class="font-serif text-xl text-emeraldDeep">No bookings match your filter</p>
+            <p class="text-xs mt-1">Try clearing your search or switching order status tabs.</p>
           </div>
         </div>
       </div>
 
-      <!-- SUB-TAB 2: MENU & STOCK CONTROL -->
-      <div id="admin-menu-panel" class="hidden mt-6">
-        <div id="admin-menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <!-- Populated dynamically -->
+      <!-- SUB-TAB 2: LOGGED-IN & REGISTERED USERS -->
+      <div id="admin-users-panel" class="hidden mt-6">
+        <div class="bg-white p-4 rounded-2xl border border-emeraldDeep/10 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <h3 class="font-serif text-lg font-bold text-emeraldDeep">Verified Email Logins & Customer Accounts</h3>
+            <p class="text-xs text-mutedText">Every customer who signs in or creates an account via email is logged here with their login timestamp.</p>
+          </div>
+          <div class="relative w-full sm:w-72">
+            <i data-lucide="search" class="w-4 h-4 text-mutedText absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input id="admin-user-search-input" type="text" oninput="renderAdminUsers()" placeholder="Search email, name, phone..." class="w-full pl-10 pr-4 py-2 rounded-full bg-alabaster border border-emeraldDeep/15 text-sm focus:outline-none focus:border-emeraldDeep" />
+          </div>
         </div>
+
+        <div class="bg-white rounded-3xl border border-emeraldDeep/10 shadow-card overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-oatBeige/80 border-b border-emeraldDeep/10 text-[11px] uppercase tracking-wider text-emeraldDeep font-bold">
+                  <th class="py-4 px-5">Customer Name</th>
+                  <th class="py-4 px-5">Login Email & Verification</th>
+                  <th class="py-4 px-5">Phone Number</th>
+                  <th class="py-4 px-5">Last Login & Joined</th>
+                  <th class="py-4 px-5">Orders Placed</th>
+                </tr>
+              </thead>
+              <tbody id="admin-users-tbody" class="divide-y divide-emeraldDeep/10 text-sm"></tbody>
+            </table>
+          </div>
+          <div id="admin-users-empty" class="hidden py-12 text-center text-mutedText">
+            <p class="font-serif text-lg text-emeraldDeep">No matching users found</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-TAB 3: MENU & STOCK CONTROL -->
+      <div id="admin-menu-panel" class="hidden mt-6">
+        <div id="admin-menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
       </div>
     </div>
   </section>
@@ -499,7 +566,7 @@
   <!-- SLIDE-OVER CART & CHECKOUT DRAWER                                     -->
   <!-- ===================================================================== -->
   <div id="cart-drawer-backdrop" onclick="toggleCartDrawer(false)" class="fixed inset-0 bg-charcoal/50 backdrop-blur-xs z-50 hidden transition-opacity"></div>
-  
+
   <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-lg bg-alabaster z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
     <!-- Drawer Header -->
     <div class="px-6 py-5 bg-emeraldDeep text-alabaster flex items-center justify-between">
@@ -514,14 +581,34 @@
 
     <!-- Drawer Scrollable Body -->
     <div class="flex-1 overflow-y-auto p-6 space-y-6">
-      
+
       <!-- Cart Items List -->
-      <div id="cart-items-container" class="space-y-3">
-        <!-- Populated by JS -->
+      <div id="cart-items-container" class="space-y-3"></div>
+
+      <!-- Verification Gate Inside Cart (Shown if user is NOT signed in) -->
+      <div id="cart-signin-gate" class="hidden p-5 rounded-3xl bg-white border border-emeraldDeep/15 shadow-sm text-center space-y-3">
+        <div class="w-12 h-12 rounded-full bg-terracotta/15 text-terracotta mx-auto flex items-center justify-center">
+          <i data-lucide="mail-check" class="w-6 h-6"></i>
+        </div>
+        <h3 class="font-serif text-lg font-bold text-emeraldDeep">Sign In with Email to Book</h3>
+        <p class="text-xs text-mutedText leading-relaxed">
+          To keep your morning subscription and delivery address secure, please verify and sign in with your email address before placing an order.
+        </p>
+        <button type="button" onclick="openAuthModal('login', true)" class="w-full py-3 rounded-full bg-emeraldDeep hover:bg-emeraldLight text-alabaster text-xs font-bold transition shadow">
+          Sign In / Create Account via Email
+        </button>
       </div>
 
-      <!-- Customer Delivery & Location Form (Shown when cart has items) -->
+      <!-- Customer Delivery & Location Form (Shown when cart has items AND user is signed in) -->
       <form id="checkout-form" onsubmit="handleOrderSubmit(event)" class="hidden space-y-5 pt-4 border-t border-emeraldDeep/15">
+        <div class="flex items-center justify-between bg-emeraldDeep/5 px-3.5 py-2.5 rounded-2xl border border-emeraldDeep/10">
+          <div class="text-xs">
+            <span class="text-mutedText block">Signed in as</span>
+            <strong id="checkout-signed-in-email" class="text-emeraldDeep">user@example.com</strong>
+          </div>
+          <button type="button" onclick="logoutCustomer()" class="text-[11px] font-semibold text-terracotta hover:underline">Switch Account</button>
+        </div>
+
         <div>
           <h3 class="font-serif text-lg font-bold text-emeraldDeep flex items-center gap-2">
             <i data-lucide="map-pin" class="w-4 h-4 text-terracotta"></i>
@@ -561,10 +648,10 @@
         <!-- Complete Delivery Address -->
         <div>
           <label class="block text-xs font-semibold text-charcoal mb-1">Complete Address, House/Flat No. & Landmark *</label>
-          <textarea id="cust-address" rows="2" required placeholder="H.No. 12-4-88, Prashanth Nagar, Near Clock Tower, Siddipet 502103..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-emeraldDeep/15 text-sm focus:outline-none focus:border-emeraldDeep"></textarea>
-          <!-- Quick-Select Siddipet Localities -->
+          <textarea id="cust-address" rows="2" required placeholder="H.No. 12-4-88, Vagdevi Nagar, Near Savitha Petrol Pump, Siddipet 502103..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-emeraldDeep/15 text-sm focus:outline-none focus:border-emeraldDeep"></textarea>
           <div class="mt-2 flex flex-wrap items-center gap-1.5">
             <span class="text-[11px] text-mutedText mr-0.5">Quick area:</span>
+            <button type="button" onclick="selectSiddipetLocality('Vagdevi Nagar, Near Savitha Petrol Pump, Siddipet 502103')" class="text-[11px] px-2.5 py-0.5 rounded-full bg-oatBeige hover:bg-emeraldDeep hover:text-alabaster text-emeraldDeep font-medium transition">Vagdevi Nagar</button>
             <button type="button" onclick="selectSiddipetLocality('Prashanth Nagar, Siddipet 502103')" class="text-[11px] px-2.5 py-0.5 rounded-full bg-oatBeige hover:bg-emeraldDeep hover:text-alabaster text-emeraldDeep font-medium transition">Prashanth Nagar</button>
             <button type="button" onclick="selectSiddipetLocality('Housing Board Colony, Siddipet 502103')" class="text-[11px] px-2.5 py-0.5 rounded-full bg-oatBeige hover:bg-emeraldDeep hover:text-alabaster text-emeraldDeep font-medium transition">Housing Board Colony</button>
             <button type="button" onclick="selectSiddipetLocality('Chinnakodur Road, Siddipet 502103')" class="text-[11px] px-2.5 py-0.5 rounded-full bg-oatBeige hover:bg-emeraldDeep hover:text-alabaster text-emeraldDeep font-medium transition">Chinnakodur Road</button>
@@ -573,7 +660,7 @@
           </div>
         </div>
 
-        <!-- City & Pincode (Defaulted to Siddipet - 502103) -->
+        <!-- City & Pincode -->
         <div>
           <label class="block text-xs font-semibold text-charcoal mb-1">Service City & Pincode *</label>
           <input type="text" id="cust-city-pincode" required value="Siddipet - 502103" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-emeraldDeep/15 text-sm font-semibold text-emeraldDeep focus:outline-none focus:border-emeraldDeep" />
@@ -591,8 +678,8 @@
               <span>Use Current GPS</span>
             </button>
           </div>
-          <input type="text" id="cust-location-pin" value="18.1019, 78.8520 (Siddipet 502103)" placeholder="Siddipet Area / Google Maps link or GPS coordinates" class="w-full px-3 py-2 rounded-xl bg-white border border-emeraldDeep/15 text-xs focus:outline-none focus:border-emeraldDeep" />
-          <p id="gps-status-text" class="text-[11px] text-mutedText">Centered on Siddipet (18.1019, 78.8520). Tap 'Use Current GPS' for live doorstep coordinates.</p>
+          <input type="text" id="cust-location-pin" value="Vagdevi Nagar, Near Savitha Petrol Pump, Siddipet 502103" placeholder="Vagdevi Nagar, Near Savitha Petrol Pump, Siddipet or GPS coordinates" class="w-full px-3 py-2 rounded-xl bg-white border border-emeraldDeep/15 text-xs focus:outline-none focus:border-emeraldDeep" />
+          <p id="gps-status-text" class="text-[11px] text-mutedText">Defaulted to Vagdevi Nagar, Near Savitha Petrol Pump, Siddipet 502103. Tap 'Use Current GPS' for live doorstep coordinates.</p>
         </div>
 
         <!-- Payment Mode -->
@@ -636,27 +723,103 @@
   <!-- ===================================================================== -->
   <!-- ORDER CONFIRMATION RECEIPT MODAL                                      -->
   <!-- ===================================================================== -->
-  <div id="receipt-modal" class="fixed inset-0 bg-charcoal/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
-    <div class="bg-alabaster rounded-3xl max-w-md w-full p-6 sm:p-8 border border-emeraldDeep/15 shadow-2xl text-center space-y-4">
-      <div class="w-16 h-16 rounded-full bg-emeraldDeep text-terracotta mx-auto flex items-center justify-center shadow-md">
-        <i data-lucide="check" class="w-8 h-8"></i>
+  <div id="receipt-modal" class="fixed inset-0 bg-charcoal/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-alabaster rounded-3xl max-w-md w-full p-6 sm:p-8 border border-emeraldDeep/15 shadow-2xl space-y-5 text-center">
+      <div class="w-14 h-14 rounded-full bg-emeraldDeep text-terracotta mx-auto flex items-center justify-center shadow-lg">
+        <i data-lucide="check-circle-2" class="w-8 h-8"></i>
       </div>
-      <span class="text-xs font-bold uppercase tracking-widest text-terracotta">Booking Confirmed</span>
-      <h3 class="font-serif text-2xl font-bold text-emeraldDeep">Your HealthyBox is Scheduled!</h3>
-      <p class="text-sm text-mutedText">
-        Order <strong id="receipt-order-id" class="text-charcoal">#AB-1005</strong> has been logged with our morning kitchen and synced to the Admin Dashboard.
-      </p>
-      <div id="receipt-details-box" class="bg-oatBeige/70 rounded-2xl p-4 text-left text-xs space-y-1.5 text-charcoal">
-        <!-- Populated dynamically -->
+      <div>
+        <span class="text-[11px] font-bold uppercase tracking-widest text-terracotta">Booking Confirmed</span>
+        <h3 class="font-serif text-2xl font-bold text-emeraldDeep mt-1">Order <span id="receipt-order-id">#AB-1043</span></h3>
+        <p class="text-xs text-mutedText mt-1">Your morning HealthyBox is scheduled for preparation in Siddipet.</p>
       </div>
-      <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
-        <button onclick="closeReceiptAndViewAdmin()" class="flex-1 py-3 rounded-full bg-emeraldDeep text-alabaster text-xs font-semibold hover:bg-emeraldLight transition">
-          Team Admin Login
+      <div id="receipt-details-box" class="bg-white rounded-2xl p-4 border border-emeraldDeep/10 text-left text-xs space-y-2"></div>
+      <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+        <button onclick="closeReceiptModal()" class="flex-1 py-3 rounded-full bg-oatBeige text-charcoal text-xs font-semibold hover:bg-emeraldDeep/10 transition">
+          Back to Menu
         </button>
-        <button onclick="closeReceiptModal()" class="flex-1 py-3 rounded-full bg-oatBeige text-emeraldDeep text-xs font-semibold hover:bg-emeraldDeep/10 transition">
-          Continue Browsing
+        <button onclick="closeReceiptAndViewAdmin()" class="flex-1 py-3 rounded-full bg-emeraldDeep text-alabaster text-xs font-semibold hover:bg-emeraldLight transition shadow">
+          View in Admin Panel
         </button>
       </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CUSTOMER EMAIL SIGN-IN / VERIFICATION MODAL                           -->
+  <!-- ===================================================================== -->
+  <div id="customer-auth-modal" class="fixed inset-0 bg-charcoal/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-alabaster rounded-3xl max-w-md w-full p-6 sm:p-8 border border-emeraldDeep/15 shadow-2xl space-y-5">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-8 h-8 rounded-full bg-emeraldDeep text-terracotta flex items-center justify-center">
+            <i data-lucide="mail-check" class="w-4 h-4"></i>
+          </span>
+          <span class="text-xs font-bold uppercase tracking-widest text-terracotta">Account Verification</span>
+        </div>
+        <button onclick="closeAuthModal()" class="p-1.5 rounded-full hover:bg-oatBeige text-charcoal">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div>
+        <h3 id="auth-modal-title" class="font-serif text-2xl font-bold text-emeraldDeep">Sign In to Siddipet Healthy Bowl</h3>
+        <p id="auth-modal-subtitle" class="text-xs text-mutedText mt-1">Verify your email to book daily boxes or manage your monthly morning subscription.</p>
+      </div>
+
+      <!-- Mode Switcher Tabs -->
+      <div class="grid grid-cols-2 bg-oatBeige p-1 rounded-full border border-emeraldDeep/10 text-xs font-semibold">
+        <button type="button" id="auth-tab-login" onclick="switchAuthTab('login')" class="py-2 rounded-full bg-emeraldDeep text-alabaster transition">Sign In</button>
+        <button type="button" id="auth-tab-signup" onclick="switchAuthTab('signup')" class="py-2 rounded-full text-charcoal/70 hover:text-emeraldDeep transition">Create Account</button>
+      </div>
+
+      <!-- STEP 1: Email & Password Form -->
+      <form id="customer-auth-form" onsubmit="handleCustomerAuthStep1(event)" class="space-y-3.5 text-sm">
+        <div id="auth-name-group" class="hidden">
+          <label class="block text-xs font-semibold text-charcoal mb-1">Full Name *</label>
+          <input type="text" id="auth-name-input" placeholder="e.g., Rohit Reddy" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-emeraldDeep/15 focus:outline-none focus:border-emeraldDeep" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-charcoal mb-1">Email Address *</label>
+          <input type="email" id="auth-email-input" required placeholder="you@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-emeraldDeep/15 focus:outline-none focus:border-emeraldDeep" />
+        </div>
+
+        <div id="auth-phone-group" class="hidden">
+          <label class="block text-xs font-semibold text-charcoal mb-1">Mobile / WhatsApp Number *</label>
+          <input type="tel" id="auth-phone-input" placeholder="e.g., 9876543210" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-emeraldDeep/15 focus:outline-none focus:border-emeraldDeep" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-charcoal mb-1">Password *</label>
+          <input type="password" id="auth-password-input" required minlength="4" placeholder="Enter password (min 4 chars)" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-emeraldDeep/15 focus:outline-none focus:border-emeraldDeep" />
+        </div>
+
+        <p id="auth-error-msg" class="hidden text-xs font-semibold text-red-600"></p>
+
+        <button type="submit" class="w-full py-3 rounded-full bg-emeraldDeep hover:bg-emeraldLight text-alabaster font-bold text-xs transition shadow-md">
+          Continue & Verify Email
+        </button>
+      </form>
+
+      <!-- STEP 2: 4-Digit Email Verification Code -->
+      <form id="customer-otp-form" onsubmit="handleCustomerOtpVerify(event)" class="hidden space-y-4 text-center">
+        <div class="p-3.5 rounded-2xl bg-oatBeige/90 border border-emeraldDeep/10 text-xs text-charcoal space-y-1">
+          <p>We generated a verification code for <strong id="otp-target-email" class="text-emeraldDeep"></strong></p>
+          <p class="text-[11px] text-terracotta font-bold">Your Verification Code: <span id="demo-otp-display" class="text-sm tracking-widest bg-white px-2 py-0.5 rounded border border-terracotta/30">4829</span></p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-charcoal mb-1.5">Enter 4-Digit Email Verification Code *</label>
+          <input type="text" id="auth-otp-input" inputmode="numeric" maxlength="4" required placeholder="••••" class="w-full text-center tracking-[0.5em] font-serif text-2xl font-bold py-2.5 px-4 rounded-2xl bg-white border border-emeraldDeep/20 text-emeraldDeep focus:outline-none focus:border-emeraldDeep" />
+          <p id="otp-error-msg" class="hidden text-xs font-semibold text-red-600 mt-1.5">Invalid verification code. Please check above and retry.</p>
+        </div>
+
+        <div class="flex gap-2.5">
+          <button type="button" onclick="backToAuthStep1()" class="flex-1 py-2.5 rounded-full bg-oatBeige text-charcoal text-xs font-semibold">Back</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-full bg-terracotta hover:bg-terracottaDark text-white text-xs font-bold shadow">Verify & Complete Sign In</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -868,6 +1031,7 @@
         startDate: '2026-12-04',
         slot: '7:30 AM – 8:30 AM',
         customerName: 'Karthik Reddy',
+        customerEmail: 'karthik.reddy@gmail.com',
         phone: '+91 98490 55190',
         address: 'H.No. 4-2-118, Housing Board Colony, Near Komati Cheruvu, Siddipet - 502103',
         locationPin: '18.1048, 78.8475',
@@ -886,6 +1050,7 @@
         startDate: '2026-12-03',
         slot: '6:30 AM – 7:30 AM',
         customerName: 'Sravani Goud',
+        customerEmail: 'sravani.goud@gmail.com',
         phone: '+91 99123 78432',
         address: 'Plot 24, Prashanth Nagar, Beside Ambedkar Stadium, Siddipet - 502103',
         locationPin: '18.1019, 78.8520',
@@ -904,7 +1069,8 @@
         createdAt: '02 Dec, 09:20 PM',
         startDate: '2026-12-03',
         slot: '8:30 AM – 9:30 AM',
-        customerName: 'vamshi Krishna',
+        customerName: 'Vamshi Krishna',
+        customerEmail: 'vamshi.krishna99@gmail.com',
         phone: '+91 98661 34908',
         address: 'Flat 301, Sri Sai Residency, Subash Nagar, Medak Road, Siddipet - 502103',
         locationPin: '18.0985, 78.8452',
@@ -923,6 +1089,7 @@
         startDate: '2026-12-03',
         slot: '7:30 AM – 8:30 AM',
         customerName: 'Harika Rao',
+        customerEmail: 'harika.rao@outlook.com',
         phone: '+91 97045 11209',
         address: 'H.No. 8-3-45, Chinnakodur Road, Near Gandhi Chowk, Siddipet - 502103',
         locationPin: '18.1072, 78.8556',
@@ -938,19 +1105,73 @@
       }
     ];
 
-    // App State (versioned key so updated Siddipet sample orders load cleanly)
+    // 3. Default Verified Users Directory (Tracked in Admin Panel)
+    const DEFAULT_USERS = [
+      {
+        id: 'usr-1',
+        name: 'Karthik Reddy',
+        email: 'karthik.reddy@gmail.com',
+        phone: '+91 98490 55190',
+        password: 'demo',
+        verified: true,
+        loginMethod: 'Email & Password',
+        joinedAt: '01 Dec 2026',
+        lastLogin: '03 Dec 2026, 06:42 AM'
+      },
+      {
+        id: 'usr-2',
+        name: 'Sravani Goud',
+        email: 'sravani.goud@gmail.com',
+        phone: '+91 99123 78432',
+        password: 'demo',
+        verified: true,
+        loginMethod: 'Email & Password',
+        joinedAt: '01 Dec 2026',
+        lastLogin: '03 Dec 2026, 06:10 AM'
+      },
+      {
+        id: 'usr-3',
+        name: 'Vamshi Krishna',
+        email: 'vamshi.krishna99@gmail.com',
+        phone: '+91 98661 34908',
+        password: 'demo',
+        verified: true,
+        loginMethod: 'Email & Password',
+        joinedAt: '02 Dec 2026',
+        lastLogin: '02 Dec 2026, 09:15 PM'
+      },
+      {
+        id: 'usr-4',
+        name: 'Harika Rao',
+        email: 'harika.rao@outlook.com',
+        phone: '+91 97045 11209',
+        password: 'demo',
+        verified: true,
+        loginMethod: 'Email & Password',
+        joinedAt: '02 Dec 2026',
+        lastLogin: '02 Dec 2026, 07:05 PM'
+      }
+    ];
+
+    // Unified App State (Declared Once)
     let menuItems = JSON.parse(localStorage.getItem('aurabowl_menu_v2')) || DEFAULT_MENU;
     let orders = JSON.parse(localStorage.getItem('aurabowl_orders_siddipet_v1')) || DEFAULT_ORDERS;
+    let registeredUsers = JSON.parse(localStorage.getItem('shb_registered_users_v1')) || DEFAULT_USERS;
+    let currentUser = JSON.parse(localStorage.getItem('shb_current_user_v1')) || null;
+    let pendingAuthPayload = null;
+    let generatedOtpCode = '';
+    let authModalMode = 'login';
+    let returnToCartAfterAuth = false;
+
     let cart = [];
-    let globalPlanMode = 'daily'; // 'daily' or 'monthly'
+    let globalPlanMode = 'daily';
     let activeCategory = 'all';
     let adminOrderFilter = 'all';
 
-    // Team Admin Lock State (Default PIN: 5021 - Siddipet Pincode prefix)
+    // Team Admin Lock State (Default PIN: 5021)
     let adminPin = localStorage.getItem('shb_admin_pin_v1') || '5021';
     let isAdminUnlocked = sessionStorage.getItem('shb_admin_unlocked') === 'true';
 
-    // Monthly Pricing Formula: 26 days with 20% discount
     function getMonthlyPrice(dailyPrice) {
       return Math.round(dailyPrice * 26 * 0.8);
     }
@@ -959,9 +1180,7 @@
       return '₹' + Number(amount).toLocaleString('en-IN');
     }
 
-    // Initialize App on Load
     window.addEventListener('DOMContentLoaded', () => {
-      // Set tomorrow's date as default start date in checkout
       const tomorrow = new Date();
       tomorrow.setDate(tomorrow.getDate() + 1);
       const dateInput = document.getElementById('order-date');
@@ -970,6 +1189,7 @@
         dateInput.min = new Date().toISOString().split('T')[0];
       }
 
+      updateUserAuthUI();
       renderMenuGrid();
       updateCartUI();
       updateAdminLockBadge();
@@ -977,9 +1197,207 @@
       lucide.createIcons();
     });
 
-    // =========================================================================
-    // NAVIGATION, ADMIN PIN LOCK & VIEW SWITCHING
-    // =========================================================================
+    // =====================================================================
+    // CUSTOMER EMAIL SIGN-IN & VERIFICATION LOGIC
+    // =====================================================================
+    function updateUserAuthUI() {
+      const btnLabel = document.getElementById('user-auth-btn-label');
+      const checkoutEmailLabel = document.getElementById('checkout-signed-in-email');
+      if (currentUser) {
+        const firstName = currentUser.name.split(' ')[0];
+        btnLabel.textContent = firstName;
+        if (checkoutEmailLabel) {
+          checkoutEmailLabel.textContent = `${currentUser.name} (${currentUser.email})`;
+        }
+        const nameInput = document.getElementById('cust-name');
+        const phoneInput = document.getElementById('cust-phone');
+        if (nameInput && !nameInput.value) nameInput.value = currentUser.name;
+        if (phoneInput && !phoneInput.value && currentUser.phone && currentUser.phone !== 'Not provided yet') {
+          phoneInput.value = currentUser.phone;
+        }
+      } else {
+        btnLabel.textContent = 'Sign In';
+      }
+      updateCartUI();
+    }
+
+    function handleUserAuthNavClick() {
+      if (currentUser) {
+        showToast(`Signed in as ${currentUser.email}`);
+      }
+      openAuthModal('login', false);
+    }
+
+    function openAuthModal(mode = 'login', fromCart = false) {
+      returnToCartAfterAuth = fromCart;
+      switchAuthTab(mode);
+      backToAuthStep1();
+      const modal = document.getElementById('customer-auth-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeAuthModal() {
+      const modal = document.getElementById('customer-auth-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function switchAuthTab(mode) {
+      authModalMode = mode;
+      const loginTab = document.getElementById('auth-tab-login');
+      const signupTab = document.getElementById('auth-tab-signup');
+      const nameGroup = document.getElementById('auth-name-group');
+      const phoneGroup = document.getElementById('auth-phone-group');
+      const nameInput = document.getElementById('auth-name-input');
+      const phoneInput = document.getElementById('auth-phone-input');
+      const title = document.getElementById('auth-modal-title');
+      const err = document.getElementById('auth-error-msg');
+      err.classList.add('hidden');
+
+      if (mode === 'signup') {
+        signupTab.className = 'py-2 rounded-full bg-emeraldDeep text-alabaster transition';
+        loginTab.className = 'py-2 rounded-full text-charcoal/70 hover:text-emeraldDeep transition';
+        nameGroup.classList.remove('hidden');
+        phoneGroup.classList.remove('hidden');
+        nameInput.required = true;
+        phoneInput.required = true;
+        title.textContent = 'Create Your Healthy Bowl Account';
+      } else {
+        loginTab.className = 'py-2 rounded-full bg-emeraldDeep text-alabaster transition';
+        signupTab.className = 'py-2 rounded-full text-charcoal/70 hover:text-emeraldDeep transition';
+        nameGroup.classList.add('hidden');
+        phoneGroup.classList.add('hidden');
+        nameInput.required = false;
+        phoneInput.required = false;
+        title.textContent = 'Sign In to Siddipet Healthy Bowl';
+      }
+    }
+
+    function backToAuthStep1() {
+      document.getElementById('customer-auth-form').classList.remove('hidden');
+      document.getElementById('customer-otp-form').classList.add('hidden');
+      document.getElementById('auth-error-msg').classList.add('hidden');
+      document.getElementById('otp-error-msg').classList.add('hidden');
+    }
+
+    function handleCustomerAuthStep1(e) {
+      e.preventDefault();
+      const email = document.getElementById('auth-email-input').value.trim().toLowerCase();
+      const password = document.getElementById('auth-password-input').value.trim();
+      const err = document.getElementById('auth-error-msg');
+      err.classList.add('hidden');
+
+      if (authModalMode === 'login') {
+        const existingUser = registeredUsers.find(u => u.email.toLowerCase() === email);
+        if (existingUser) {
+          if (existingUser.password && existingUser.password !== 'demo' && existingUser.password !== password) {
+            err.textContent = 'Incorrect password for this email.';
+            err.classList.remove('hidden');
+            return;
+          }
+          pendingAuthPayload = {
+            isNew: false,
+            user: existingUser
+          };
+        } else {
+          const derivedName = email.split('@')[0].replace(/[._-]/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+          pendingAuthPayload = {
+            isNew: true,
+            name: derivedName,
+            email,
+            phone: '',
+            password
+          };
+        }
+      } else {
+        const name = document.getElementById('auth-name-input').value.trim();
+        const phone = document.getElementById('auth-phone-input').value.trim();
+        const existingUser = registeredUsers.find(u => u.email.toLowerCase() === email);
+        if (existingUser) {
+          err.textContent = 'An account with this email already exists. Please Sign In.';
+          err.classList.remove('hidden');
+          return;
+        }
+        pendingAuthPayload = {
+          isNew: true,
+          name,
+          email,
+          phone,
+          password
+        };
+      }
+
+      generatedOtpCode = String(Math.floor(1000 + Math.random() * 9000));
+      document.getElementById('otp-target-email').textContent = email;
+      document.getElementById('demo-otp-display').textContent = generatedOtpCode;
+      document.getElementById('auth-otp-input').value = '';
+
+      document.getElementById('customer-auth-form').classList.add('hidden');
+      document.getElementById('customer-otp-form').classList.remove('hidden');
+    }
+
+    function handleCustomerOtpVerify(e) {
+      e.preventDefault();
+      const enteredOtp = document.getElementById('auth-otp-input').value.trim();
+      const otpErr = document.getElementById('otp-error-msg');
+      if (enteredOtp !== generatedOtpCode) {
+        otpErr.classList.remove('hidden');
+        return;
+      }
+
+      const nowStr = new Date().toLocaleString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+      const dateOnly = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+
+      if (pendingAuthPayload.isNew) {
+        const newUser = {
+          id: 'usr-' + Date.now(),
+          name: pendingAuthPayload.name,
+          email: pendingAuthPayload.email,
+          phone: pendingAuthPayload.phone || 'Not provided yet',
+          password: pendingAuthPayload.password,
+          verified: true,
+          loginMethod: 'Email & Password',
+          joinedAt: dateOnly,
+          lastLogin: nowStr
+        };
+        registeredUsers.unshift(newUser);
+        currentUser = newUser;
+      } else {
+        const idx = registeredUsers.findIndex(u => u.id === pendingAuthPayload.user.id);
+        if (idx !== -1) {
+          registeredUsers[idx].lastLogin = nowStr;
+          registeredUsers[idx].verified = true;
+          currentUser = registeredUsers[idx];
+        } else {
+          currentUser = pendingAuthPayload.user;
+        }
+      }
+
+      localStorage.setItem('shb_registered_users_v1', JSON.stringify(registeredUsers));
+      localStorage.setItem('shb_current_user_v1', JSON.stringify(currentUser));
+
+      closeAuthModal();
+      updateUserAuthUI();
+      renderAdminDashboard();
+      showToast(`Verified & Signed In as ${currentUser.email}`);
+
+      if (returnToCartAfterAuth) {
+        toggleCartDrawer(true);
+      }
+    }
+
+    function logoutCustomer() {
+      currentUser = null;
+      localStorage.removeItem('shb_current_user_v1');
+      updateUserAuthUI();
+      showToast('Signed out');
+    }
+
+    // =====================================================================
+    // ADMIN PANEL LOCK & VIEW SWITCHING
+    // =====================================================================
     function updateAdminLockBadge() {
       const lockIcon = document.getElementById('admin-lock-icon');
       if (!lockIcon) return;
@@ -1002,24 +1420,24 @@
       if (view === 'admin') {
         storeView.classList.add('hidden');
         adminView.classList.remove('hidden');
-        navLinks.classList.add('md:hidden');
-        
+        if (navLinks) navLinks.classList.add('md:hidden');
+
         btnAdmin.classList.add('bg-emeraldDeep', 'text-alabaster', 'shadow-sm');
         btnAdmin.classList.remove('text-charcoal/70');
         btnStore.classList.remove('bg-emeraldDeep', 'text-alabaster', 'shadow-sm');
         btnStore.classList.add('text-charcoal/70');
-        
+
         renderAdminDashboard();
       } else {
         adminView.classList.add('hidden');
         storeView.classList.remove('hidden');
-        navLinks.classList.remove('md:hidden');
+        if (navLinks) navLinks.classList.remove('md:hidden');
 
         btnStore.classList.add('bg-emeraldDeep', 'text-alabaster', 'shadow-sm');
         btnStore.classList.remove('text-charcoal/70');
         btnAdmin.classList.remove('bg-emeraldDeep', 'text-alabaster', 'shadow-sm');
         btnAdmin.classList.add('text-charcoal/70');
-        
+
         renderMenuGrid();
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1099,9 +1517,9 @@
       showToast('Team Access PIN updated successfully!');
     }
 
-    // =========================================================================
+    // =====================================================================
     // STOREFRONT MENU & PLAN LOGIC
-    // =========================================================================
+    // =====================================================================
     function setGlobalPlanMode(mode) {
       globalPlanMode = mode;
       const dailyBtn = document.getElementById('mode-daily-btn');
@@ -1186,7 +1604,6 @@
         return `
           <div class="group bg-white rounded-3xl border border-emeraldDeep/10 shadow-card hover:shadow-editorial transition-all duration-300 flex flex-col justify-between overflow-hidden ${!item.inStock ? 'opacity-65' : ''}">
             <div>
-              <!-- Card Top Visual Band -->
               <div class="bg-oatBeige/60 p-6 flex items-center justify-between relative">
                 <div>
                   <span class="inline-block px-3 py-1 rounded-full bg-white text-emeraldDeep text-[11px] font-bold tracking-wide shadow-2xs">
@@ -1202,14 +1619,12 @@
                 </div>
               </div>
 
-              <!-- Card Content -->
               <div class="p-6 pb-4">
                 <h3 class="font-serif text-xl font-bold text-emeraldDeep leading-snug">${item.name}</h3>
                 <p class="text-xs sm:text-sm text-mutedText mt-2 leading-relaxed">${item.description}</p>
               </div>
             </div>
 
-            <!-- Card Footer: Pricing & Plan Add Actions -->
             <div class="px-6 pb-6 pt-3 border-t border-emeraldDeep/5">
               <div class="flex items-end justify-between mb-4">
                 <div>
@@ -1248,9 +1663,9 @@
       toggleCartDrawer(true);
     }
 
-    // =========================================================================
-    // CART & CHECKOUT DRAWER LOGIC
-    // =========================================================================
+    // =====================================================================
+    // CART, LOCATION & ORDER CHECKOUT LOGIC
+    // =====================================================================
     function addToCart(itemId, planType) {
       const product = menuItems.find(m => m.id === itemId);
       if (!product || !product.inStock) return;
@@ -1295,9 +1710,11 @@
 
       const container = document.getElementById('cart-items-container');
       const checkoutForm = document.getElementById('checkout-form');
+      const signInGate = document.getElementById('cart-signin-gate');
 
       if (cart.length === 0) {
         checkoutForm.classList.add('hidden');
+        if (signInGate) signInGate.classList.add('hidden');
         container.innerHTML = `
           <div class="py-12 text-center space-y-3">
             <div class="w-16 h-16 rounded-full bg-oatBeige mx-auto flex items-center justify-center text-emeraldDeep">
@@ -1313,7 +1730,13 @@
           </div>
         `;
       } else {
-        checkoutForm.classList.remove('hidden');
+        if (currentUser) {
+          checkoutForm.classList.remove('hidden');
+          if (signInGate) signInGate.classList.add('hidden');
+        } else {
+          checkoutForm.classList.add('hidden');
+          if (signInGate) signInGate.classList.remove('hidden');
+        }
         container.innerHTML = cart.map(item => `
           <div class="p-3.5 rounded-2xl bg-white border border-emeraldDeep/10 flex items-center justify-between gap-3">
             <div class="flex-1">
@@ -1346,7 +1769,6 @@
       }
     }
 
-    // Quick-Select Locality Helper for Siddipet
     function selectSiddipetLocality(localityText) {
       const addrInput = document.getElementById('cust-address');
       const currentVal = addrInput.value.trim();
@@ -1359,14 +1781,13 @@
       showToast(`Selected ${localityText}`);
     }
 
-    // GPS Location Capture (Centered on Siddipet 18.1019, 78.8520 fallback)
     function detectUserLocation() {
       const statusText = document.getElementById('gps-status-text');
       const pinInput = document.getElementById('cust-location-pin');
 
       if (!navigator.geolocation) {
-        pinInput.value = '18.1019, 78.8520';
-        statusText.textContent = 'GPS not supported — defaulted to Siddipet Center (18.1019, 78.8520).';
+        pinInput.value = 'Vagdevi Nagar, Near Savitha Petrol Pump, Siddipet 502103';
+        statusText.textContent = 'GPS not supported — defaulted to Vagdevi Nagar, Near Savitha Petrol Pump, Siddipet 502103.';
         return;
       }
 
@@ -1380,36 +1801,47 @@
           showToast('Delivery GPS coordinates captured!');
         },
         () => {
-          // Graceful fallback centered on Siddipet, Telangana (502103)
-          pinInput.value = '18.1019, 78.8520';
-          statusText.textContent = 'Centered on Siddipet, Telangana 502103 (18.1019, 78.8520).';
-          showToast('Defaulted pin to Siddipet (502103)');
+          pinInput.value = 'Vagdevi Nagar, Near Savitha Petrol Pump, Siddipet 502103';
+          statusText.textContent = 'Centered on Vagdevi Nagar, Near Savitha Petrol Pump, Siddipet 502103.';
+          showToast('Defaulted pin to Vagdevi Nagar, Siddipet');
         },
         { timeout: 6000 }
       );
     }
 
-    // Submit Order & Sync to Admin Panel
     function handleOrderSubmit(e) {
       e.preventDefault();
       if (cart.length === 0) return;
+
+      if (!currentUser) {
+        toggleCartDrawer(false);
+        openAuthModal('login', true);
+        showToast('Please sign in with your email first');
+        return;
+      }
 
       const name = document.getElementById('cust-name').value.trim();
       const phone = document.getElementById('cust-phone').value.trim();
       const rawAddress = document.getElementById('cust-address').value.trim();
       const cityPincode = document.getElementById('cust-city-pincode').value.trim() || 'Siddipet - 502103';
       const address = rawAddress.toLowerCase().includes('502103') ? rawAddress : `${rawAddress}, ${cityPincode}`;
-      const locationPin = document.getElementById('cust-location-pin').value.trim() || '18.1019, 78.8520';
+      const locationPin = document.getElementById('cust-location-pin').value.trim() || 'Vagdevi Nagar, Near Savitha Petrol Pump, Siddipet 502103';
       const startDate = document.getElementById('order-date').value;
       const slot = document.getElementById('order-slot').value;
       const paymentMethod = document.querySelector('input[name="payment-method"]:checked').value;
+
+      const userIdx = registeredUsers.findIndex(u => u.email.toLowerCase() === currentUser.email.toLowerCase());
+      if (userIdx !== -1 && phone) {
+        registeredUsers[userIdx].phone = phone;
+        registeredUsers[userIdx].name = name;
+        localStorage.setItem('shb_registered_users_v1', JSON.stringify(registeredUsers));
+      }
 
       const totalAmount = cart.reduce((acc, item) => acc + (item.unitPrice * item.qty), 0);
       const hasMonthly = cart.some(i => i.plan === 'monthly');
       const hasDaily = cart.some(i => i.plan === 'daily');
       const planType = hasMonthly && hasDaily ? 'monthly' : (hasMonthly ? 'monthly' : 'daily');
 
-      // Generate Google Maps URL from coordinates or Siddipet address query
       const coordMatch = locationPin.match(/(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)/);
       const mapUrl = coordMatch
         ? `https://www.google.com/maps?q=${coordMatch[1]},${coordMatch[2]}`
@@ -1424,6 +1856,7 @@
         startDate,
         slot,
         customerName: name,
+        customerEmail: currentUser.email,
         phone,
         address,
         locationPin,
@@ -1438,16 +1871,15 @@
       orders.unshift(newOrder);
       localStorage.setItem('aurabowl_orders_siddipet_v1', JSON.stringify(orders));
 
-      // Clear Cart & Close Drawer
       cart = [];
       updateCartUI();
       toggleCartDrawer(false);
       renderAdminDashboard();
 
-      // Show Receipt Modal
       document.getElementById('receipt-order-id').textContent = `#${orderId}`;
       document.getElementById('receipt-details-box').innerHTML = `
         <div class="flex justify-between"><span class="text-mutedText">Customer:</span><strong>${name} (${phone})</strong></div>
+        <div class="flex justify-between"><span class="text-mutedText">Email:</span><strong>${currentUser.email}</strong></div>
         <div class="flex justify-between"><span class="text-mutedText">Start Date & Slot:</span><strong>${startDate} • ${slot}</strong></div>
         <div class="flex justify-between"><span class="text-mutedText">Service Area:</span><strong>${cityPincode}</strong></div>
         <div class="flex justify-between"><span class="text-mutedText">Plan Type:</span><strong class="uppercase text-terracotta">${planType}</strong></div>
@@ -1471,11 +1903,10 @@
       switchAppView('admin');
     }
 
-    // =========================================================================
-    // ADMIN DASHBOARD LOGIC
-    // =========================================================================
+    // =====================================================================
+    // ADMIN DASHBOARD, USERS DIRECTORY & MENU CONTROL
+    // =====================================================================
     function renderAdminDashboard() {
-      // Update KPI Cards
       const totalOrders = orders.length;
       const monthlyCount = orders.filter(o => o.planType === 'monthly').length;
       const dailyCount = orders.filter(o => o.planType === 'daily').length;
@@ -1487,28 +1918,88 @@
       document.getElementById('kpi-total-revenue').textContent = formatINR(totalRevenue);
       document.getElementById('admin-badge-count').textContent = totalOrders;
       document.getElementById('menu-count-label').textContent = menuItems.length;
+      const usersLabel = document.getElementById('users-count-label');
+      if (usersLabel) usersLabel.textContent = registeredUsers.length;
 
       renderAdminOrders();
+      renderAdminUsers();
       renderAdminMenuManager();
     }
 
     function switchAdminSubTab(tab) {
       const ordersPanel = document.getElementById('admin-orders-panel');
+      const usersPanel = document.getElementById('admin-users-panel');
       const menuPanel = document.getElementById('admin-menu-panel');
       const tabOrders = document.getElementById('admin-tab-orders');
+      const tabUsers = document.getElementById('admin-tab-users');
       const tabMenu = document.getElementById('admin-tab-menu');
+
+      const activeClass = 'px-4 py-2 rounded-full text-sm font-semibold bg-emeraldDeep text-alabaster transition flex items-center gap-1.5';
+      const inactiveClass = 'px-4 py-2 rounded-full text-sm font-semibold bg-oatBeige text-charcoal hover:bg-emeraldDeep/10 transition flex items-center gap-1.5';
+
+      ordersPanel.classList.add('hidden');
+      usersPanel.classList.add('hidden');
+      menuPanel.classList.add('hidden');
+      tabOrders.className = inactiveClass;
+      tabUsers.className = inactiveClass;
+      tabMenu.className = inactiveClass;
 
       if (tab === 'orders') {
         ordersPanel.classList.remove('hidden');
-        menuPanel.classList.add('hidden');
-        tabOrders.className = 'px-4 py-2 rounded-full text-sm font-semibold bg-emeraldDeep text-alabaster transition';
-        tabMenu.className = 'px-4 py-2 rounded-full text-sm font-semibold bg-oatBeige text-charcoal hover:bg-emeraldDeep/10 transition';
+        tabOrders.className = activeClass;
+      } else if (tab === 'users') {
+        usersPanel.classList.remove('hidden');
+        tabUsers.className = activeClass;
+        renderAdminUsers();
       } else {
         menuPanel.classList.remove('hidden');
-        ordersPanel.classList.add('hidden');
-        tabMenu.className = 'px-4 py-2 rounded-full text-sm font-semibold bg-emeraldDeep text-alabaster transition';
-        tabOrders.className = 'px-4 py-2 rounded-full text-sm font-semibold bg-oatBeige text-charcoal hover:bg-emeraldDeep/10 transition';
+        tabMenu.className = activeClass;
       }
+      lucide.createIcons();
+    }
+
+    function renderAdminUsers() {
+      const tbody = document.getElementById('admin-users-tbody');
+      const emptyState = document.getElementById('admin-users-empty');
+      if (!tbody) return;
+
+      const query = (document.getElementById('admin-user-search-input')?.value || '').toLowerCase();
+      const filtered = registeredUsers.filter(u =>
+        u.name.toLowerCase().includes(query) ||
+        u.email.toLowerCase().includes(query) ||
+        (u.phone || '').toLowerCase().includes(query)
+      );
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      tbody.innerHTML = filtered.map(u => {
+        const userOrdersCount = orders.filter(o => (o.customerEmail || '').toLowerCase() === u.email.toLowerCase()).length;
+        return `
+          <tr class="hover:bg-alabaster/80 transition">
+            <td class="py-4 px-5 font-bold text-charcoal">${u.name}</td>
+            <td class="py-4 px-5">
+              <div class="flex items-center gap-2">
+                <span class="font-semibold text-emeraldDeep">${u.email}</span>
+                <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">✓ Verified</span>
+              </div>
+              <span class="text-[11px] text-mutedText block mt-0.5">Via ${u.loginMethod || 'Email'}</span>
+            </td>
+            <td class="py-4 px-5 text-xs font-medium text-charcoal">${u.phone || '—'}</td>
+            <td class="py-4 px-5 text-xs">
+              <span class="block font-semibold text-charcoal">Last: ${u.lastLogin}</span>
+              <span class="text-[11px] text-mutedText">Joined: ${u.joinedAt}</span>
+            </td>
+            <td class="py-4 px-5">
+              <span class="px-3 py-1 rounded-full bg-oatBeige text-emeraldDeep text-xs font-bold">${userOrdersCount} Booking(s)</span>
+            </td>
+          </tr>
+        `;
+      }).join('');
     }
 
     function setAdminOrderFilter(filterVal) {
@@ -1536,6 +2027,7 @@
 
         const matchesSearch =
           order.customerName.toLowerCase().includes(searchQuery) ||
+          (order.customerEmail || '').toLowerCase().includes(searchQuery) ||
           order.phone.toLowerCase().includes(searchQuery) ||
           order.address.toLowerCase().includes(searchQuery) ||
           order.id.toLowerCase().includes(searchQuery);
@@ -1561,7 +2053,6 @@
 
         return `
           <tr class="hover:bg-alabaster/80 transition align-top">
-            <!-- Order ID & Schedule -->
             <td class="py-4 px-5 whitespace-nowrap">
               <span class="font-bold text-emeraldDeep block">#${order.id}</span>
               <span class="text-[11px] text-mutedText block mt-0.5">Booked: ${order.createdAt}</span>
@@ -1571,9 +2062,9 @@
               <span class="text-[11px] text-mutedText block mt-1">Starts: <strong>${order.startDate}</strong></span>
             </td>
 
-            <!-- Customer & Contact Actions -->
             <td class="py-4 px-5">
               <p class="font-bold text-charcoal">${order.customerName}</p>
+              ${order.customerEmail ? `<p class="text-[11px] text-mutedText flex items-center gap-1 mt-0.5"><i data-lucide="mail" class="w-3 h-3 text-emeraldDeep"></i> ${order.customerEmail}</p>` : ''}
               <a href="tel:${order.phone}" class="text-xs font-semibold text-emeraldDeep hover:underline flex items-center gap-1 mt-1">
                 <i data-lucide="phone" class="w-3 h-3 text-terracotta"></i> ${order.phone}
               </a>
@@ -1582,7 +2073,6 @@
               </a>
             </td>
 
-            <!-- Address & Map Pin -->
             <td class="py-4 px-5 max-w-xs">
               <p class="text-xs text-charcoal leading-relaxed">${order.address}</p>
               <div class="mt-2 flex flex-wrap items-center gap-2">
@@ -1596,7 +2086,6 @@
               </div>
             </td>
 
-            <!-- Ordered Items & Plan Badge -->
             <td class="py-4 px-5 max-w-xs">
               <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider mb-1.5 ${order.planType === 'monthly' ? 'bg-terracotta text-white' : 'bg-emeraldDeep text-alabaster'}">
                 ${order.planType === 'monthly' ? 'Monthly Subscription (26d)' : 'Daily Single Booking'}
@@ -1608,13 +2097,11 @@
               </ul>
             </td>
 
-            <!-- Amount & Payment -->
             <td class="py-4 px-5 whitespace-nowrap">
               <span class="font-serif text-lg font-bold text-emeraldDeep block">${formatINR(order.totalAmount)}</span>
               <span class="text-[11px] text-mutedText">${order.paymentMethod}</span>
             </td>
 
-            <!-- Interactive Status Dropdown -->
             <td class="py-4 px-5 whitespace-nowrap">
               <select onchange="updateOrderStatus('${order.id}', this.value)" class="px-3 py-1.5 rounded-full text-xs font-bold border cursor-pointer focus:outline-none ${statusColors[order.status] || 'bg-oatBeige'}">
                 <option value="Confirmed" ${order.status === 'Confirmed' ? 'selected' : ''}>Confirmed</option>
@@ -1639,7 +2126,6 @@
       }
     }
 
-    // Admin Menu Manager
     function renderAdminMenuManager() {
       const grid = document.getElementById('admin-menu-grid');
       grid.innerHTML = menuItems.map(item => `
@@ -1721,7 +2207,6 @@
       showToast(`Published "${name}" to storefront!`);
     }
 
-    // Toast Helper
     function showToast(message) {
       const container = document.getElementById('toast-container');
       const toast = document.createElement('div');
